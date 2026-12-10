@@ -1,0 +1,71 @@
+{
+    "_catatan_admin": "Basis pengetahuan Trigriska AI. Isi nilai yang bertanda [ISI DATA SEKOLAH]. Jangan mengarang angka, biaya, tanggal, atau alamat. Bagian yang bertanda 'diisi otomatis' diambil dari database website saat bot berjalan, jadi tidak perlu diisi manual di sini.",
+
+    "nama_sekolah": "SMK PGRI 3 Denpasar",
+
+    "syarat_pendaftaran": [
+        "Fotokopi rapor semester 1-5",
+        "Fotokopi akta kelahiran dan kartu keluarga",
+        "Pas foto ukuran 3x4",
+        "[ISI DATA SEKOLAH: syarat lain jika ada, misalnya ijazah/SKL, surat keterangan sehat, dll]"
+    ],
+
+    "biaya_pendaftaran": {
+        "biaya_daftar_ulang": "Rp2.950.000",
+        "biaya_pendaftaran_awal": "[ISI DATA SEKOLAH: biaya formulir/pendaftaran jika ada]",
+        "rincian": "[ISI DATA SEKOLAH: rincian komponen biaya jika ada]",
+        "catatan": "Nominal bisa berubah, konfirmasi ke panitia sebelum membayar."
+    },
+
+    "jurusan": [
+        {
+            "nama": "Perhotelan",
+            "deskripsi": "[ISI DATA SEKOLAH - diisi otomatis dari database]",
+            "prospek_karier": "[ISI DATA SEKOLAH - diisi otomatis dari database]"
+        },
+        {
+            "nama": "Kuliner",
+            "deskripsi": "[ISI DATA SEKOLAH - diisi otomatis dari database]",
+            "prospek_karier": "[ISI DATA SEKOLAH - diisi otomatis dari database]"
+        }
+    ],
+
+    "alamat": {
+        "alamat_lengkap": "Jl. Drupadi XVII, Dewi Tara No. 7, Denpasar, Bali",
+        "google_maps": "[ISI DATA SEKOLAH: tautan Google Maps - diisi otomatis dari database]"
+    },
+
+    "ekstrakurikuler": [
+        "Voli",
+        "Esport",
+        "Housekeeping",
+        "Fruit carving",
+        "Bartender",
+        "Tari",
+        "Silat",
+        "dan lainnya"
+    ],
+
+    "fasilitas": [
+        "Ruang kelas ber-AC",
+        "Area parkir memadai",
+        "Fasilitas praktik berstandar dunia industri pariwisata",
+        "dan lainnya"
+    ],
+
+    "jam_sekolah": {
+        "shift": "Semua kelas masuk shift pagi",
+        "jam": "07.05 - 13.50",
+        "catatan": "[ISI DATA SEKOLAH: jam istirahat atau jadwal hari tertentu jika berbeda]"
+    },
+
+    "kontak": {
+        "telepon": "[ISI DATA SEKOLAH - diisi otomatis dari database]",
+        "whatsapp": "[ISI DATA SEKOLAH - diisi otomatis dari database]",
+        "email": "[ISI DATA SEKOLAH - diisi otomatis dari database]"
+    },
+
+    "jadwal_ppdb": "[ISI DATA SEKOLAH: tanggal pendaftaran, tes, pengumuman]",
+
+    "faq": []
+}

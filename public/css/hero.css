@@ -1,0 +1,1850 @@
+/* =====================================================
+   HERO BANNER / CAROUSEL
+   =====================================================
+   | SATU-SATUNYA sumber aturan hero banner.
+   |
+   | STRUKTUR (home/index.blade.php):
+   |
+   |   .hero-section
+   |     .hero-carousel
+   |       .hero-container-indicators   -> indikator (tengah)
+   |       .carousel-inner
+   |         .carousel-item
+   |           .hero-media              -> GAMBAR + overlay
+   |           .hero-caption            -> TEKS
+   |       .hero-control-prev/next     -> tombol panah
+   |
+   | CATATAN PENTING:
+   |
+   | 1. TIDAK ADA PARALLAX.
+   |    Gambar & teks bergerak NORMAL bersama
+   |    halaman saat di-scroll. Tidak ada
+   |    scroll listener yang mengubah
+   |    transform gambar.
+   |
+   | 2. Pendekatan layout mobile/tablet:
+   |    A) <768px  : foto memenuhi banner,
+   |                teks overlay di bagian
+   |                bawah dengan gradien navy
+   |                (blok teks TRANSPARAN).
+   |    B) 768-991: sama, hanya ukuran teks
+   |                dan tinggi banner lebih
+   |                besar.
+   |
+   | 3. Indikator slide: 3 pill seragam,
+   |    DI TENGAH horizontal bawah banner
+   |    di semua ukuran layar.
+   |
+   | 4. TIDAK ADA garis kuning di eyebrow
+   |    dan TIDAK ADA progress bar.
+   |
+   | Palet warna mengikuti design-system.css:
+   |   navy = var(--color-primary)
+   |   emas = var(--color-accent)
+   |==================================================== */
+
+
+/* ---------- 1. VARIABEL LOKAL ---------- */
+
+.hero-section {
+    /*
+     | Gutter yang dipakai SEMUA elemen hero.
+     |
+     | Nilainya SAMA dengan padding-inline
+     | .container Bootstrap yang dipakai
+     | navbar, supaya logo navbar, teks
+     | banner, dan indikator slide berada
+     | di garis tepi kiri yang sama.
+     */
+    --hero-gutter: var(--space-gutter, clamp(1rem, 4vw, 2rem));
+
+    /*
+     | Jarak aman dari navbar untuk blok teks.
+     | Navbar diukur JS (--nav-h).
+     */
+    --hero-top-pad:
+        calc(var(--nav-h, 82px) + 24px);
+
+    /*
+     | Ruang bawah untuk indikator slide
+     | yang berada di tengah bawah banner.
+     */
+    --hero-bottom-pad:
+        clamp(56px, 8vh, 80px);
+}
+
+
+/* ---------- 2. WRAPPER ---------- */
+
+.hero-section {
+    position: relative;
+
+    width: 100%;
+    max-width: 100%;
+
+    overflow: hidden;
+
+    /*
+     | Navbar fixed-top, jadi banner diberi
+     | ruang atas setinggi navbar supaya foto
+     | tidak tertutup navbar dan tidak ada
+     | celah putih di antara keduanya.
+     */
+    padding-top: var(--nav-h, 82px);
+
+    background: var(--color-navy-deep, #171a45);
+}
+
+/*
+ | Scrim lama tidak dipakai lagi. Overlay
+ | digambar sebagai elemen terpisah
+ | (.hero-overlay) supaya gradiennya bisa
+ | diarahkan ke sisi teks.
+ */
+.hero-section::after {
+    display: none;
+}
+
+
+/* ---------- 3. CAROUSEL ---------- */
+
+.hero-carousel {
+    position: relative;
+
+    width: 100%;
+    max-width: 100%;
+
+    /* Mencegah bleed gambar di tepi. */
+    overflow: hidden;
+
+    background: var(--color-navy-deep, #171a45);
+
+    /*
+     | Tinggi banner desktop:
+     | min 480px, 80vh, maks 780px.
+     */
+    min-height: clamp(650px, 80vh, 980px);
+
+    /* Mencegah layout shift saat gambar
+       belum selesai dimuat. */
+    isolation: isolate;
+}
+
+/*
+ | .carousel-inner ikut flow biasa (bukan
+ | absolut) supaya isinya bisa menambah
+ | tinggi banner. Kalau absolut, teks yang
+ | lebih tinggi akan terpotong.
+ */
+.hero-carousel .carousel-inner {
+    position: relative;
+
+    width: 100%;
+
+    min-height: inherit;
+}
+
+/*
+ | .carousel-item milik Bootstrap memakai
+ | display:none untuk slide yang tidak
+ | aktif, lalu flex saat aktif.
+ |
+ | Aturan ini TIDAK boleh memaksa
+ | display:flex untuk semua slide.
+ */
+.hero-carousel .carousel-item {
+    width: 100%;
+}
+
+.hero-carousel .carousel-item.active {
+    position: relative;
+
+    z-index: 1;
+
+    /* Gambar mengisi penuh area slide. */
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+
+    /* Slide minimal setinggi banner. Kalau
+       teksnya lebih tinggi, slide ikut
+       memanjang (bukan terpotong). */
+    min-height: inherit;
+}
+
+
+/* ---------- 4. AREA GAMBAR ---------- */
+
+/*
+ | Wrapper gambar + overlay.
+ |
+ | position:relative + overflow:hidden
+ | supaya gambar:
+ |  1. selalu menutupi area gambar,
+ |  2. tidak keluar dari banner,
+ |  3. TIDAK bergerak ke atas saat scroll.
+ |
+ | PENTING: di desktop & tablet wrapper ini
+ | ABSOLUTE (keluar dari flow).
+ |
+ | Alasannya: .carousel-item.active adalah
+ | flex container BARIS. Kalau .hero-media
+ | ikut jadi flex item (position:static /
+ | relative) bersama .hero-caption, keduanya
+ | punya width:100% dan langsung MEMBAGI
+ | baris jadi 50/50 - teks jadi sempit.
+ |
+ | Dengan absolute, hanya .hero-caption
+ | yang jadi flex item sehingga teksnya
+ | memakai lebar penuh banner.
+ |
+ | Di MOBILE (<768px) pendekatan A memakai
+ | kolom: gambar di atas, teks di bawah.
+ | Di situ wrapper TIDAK absolute, tapi
+ | punya aspect-ratio 16/10 supaya area
+ | gambar terpisah dari area teks.
+ */
+.hero-media {
+    position: absolute;
+
+    inset: 0;
+
+    overflow: hidden;
+
+    width: 100%;
+    height: 100%;
+}
+
+.hero-media picture {
+    position: absolute;
+
+    inset: 0;
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+}
+
+.hero-image {
+    display: block;
+
+    width: 100%;
+    height: 135%;
+
+    /* cover = foto terpotong, tapi SELALU
+       memenuhi area tanpa ruang kosong. */
+    object-fit: cover;
+
+    /*
+     | Titik fokus: wajah subjek ada di
+     | bagian atas foto. Bisa dioverride
+     | per slide lewat style inline
+     | (object-position).
+     */
+    object-position: center 30%;
+
+    /*
+     | TIDAK ADA transform / translateY.
+     |
+     | Gambar harus bergerak normal
+     | bersama halaman. Kalau ada
+     | translateY, gambar akan melesat
+     | ke atas saat di-scroll.
+     */
+    transform: none;
+}
+
+
+/* ---------- 5. OVERLAY GRADIENT NAVY ---------- */
+
+.hero-overlay {
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 2;
+
+    pointer-events: none;
+
+    /*
+     | Gradien navy HALUS dari sisi teks (kiri)
+     | ke arah subjek foto (kanan).
+     |
+     | Pemberhentiannya dibuat bertahap supaya
+     | tidak muncul "kotak pudar" di belakang
+     | teks. Sebelumnya gradien berhenti
+     | mendadak sehingga transisinya terlihat
+     | seperti kotak.
+     */
+    background:
+        /* Gradien tipis di bawah supaya
+           indikator slide terbaca. */
+        linear-gradient(
+            0deg,
+            rgba(15, 23, 70, .50) 0%,
+            rgba(15, 23, 70, 0) 30%
+        ),
+        /* Gradien utama di sisi teks. */
+        linear-gradient(
+            90deg,
+            rgba(15, 23, 70, .88) 0%,
+            rgba(15, 23, 70, .60) 38%,
+            rgba(15, 23, 70, .15) 62%,
+            rgba(15, 23, 70, 0) 80%
+        );
+}
+
+
+/* ---------- 6. BLOK TEKS ---------- */
+
+.hero-caption {
+    /*
+     | TIDAK absolut. Blok teks ikut flow
+     | supaya banner bisa bertambah tinggi
+     | bila teksnya melebihi tinggi minimum.
+     |
+     | Dengan ini teks TIDAK PERNAH
+     | terpotong ke atas (belakang navbar)
+     | maupun ke bawah.
+     */
+    position: relative;
+
+    /*
+     | Bootstrap memberi .carousel-caption:
+     |   left: 15%; right: 15%; bottom: 20px
+     |
+     | Karena posisinya RELATIVE, nilai itu
+     | jadi OFFSET dan menggeser blok teks.
+     | Semua dikembalikan ke auto.
+     */
+    top: auto;
+    right: auto;
+    bottom: auto;
+    left: auto;
+
+    z-index: 3;
+
+    display: flex;
+
+    /* Blok teks di TENGAH vertikal. */
+    align-items: center;
+
+    width: 100%;
+
+    /*
+     | PENTING: sebagai flex item, .hero-caption
+     | punya min-width:auto sehingga tidak mau
+     | menyusut lebih kecil dari lebar teksnya.
+     | min-width:0 memaksa blok teks mengikuti
+     | lebar banner.
+     */
+    min-width: 0;
+
+    /* Minimal setinggi banner. */
+    min-height: inherit;
+
+    /*
+     | Bootstrap memberi text-align:center.
+     | Teks harus rata kiri supaya blok teks
+     | hanya occupy sisi kiri dan tidak
+     | menimpa subjek foto.
+     */
+    text-align: left;
+
+    /*
+     | Padding:
+     |  atas   = navbar + 24px (aman dari navbar)
+     |  bawah  = ruang untuk indikator slide
+     |
+     | Padding bawah minimal 80px supaya
+     | indikator slide (tinggi 6px, di
+     | bottom clamp(20px,3vw,36px)) TIDAK
+     | pernah menyentuh paragraf.
+     */
+    padding:
+        var(--hero-top-pad)
+        0
+        max(var(--hero-bottom-pad), 80px);
+
+    pointer-events: none;
+}
+
+/*
+ | Container yang sama dipakai navbar,
+ | teks banner, dan indikator slide.
+ |
+ | Edge kiri teks jadi SAMA PERSIS dengan
+ | edge kiri logo navbar, karena keduanya
+ | memakai container yang sama.
+ */
+.hero-container {
+    position: relative;
+
+    width: 100%;
+
+    max-width: var(--container-max, 1280px);
+
+    margin-right: auto;
+    margin-left: auto;
+
+    padding-right: var(--hero-gutter);
+    padding-left: var(--hero-gutter);
+}
+
+@media (min-width: 1920px) {
+
+    .hero-container {
+        max-width: 1440px;
+    }
+}
+
+.hero-caption-inner {
+    width: 100%;
+
+    /* Sama seperti .hero-caption, cegah flex
+       item melebar keluar banner. */
+    min-width: 0;
+
+    /*
+     | Maksimal 560px supaya blok teks hanya
+     | occupy sekitar 45% lebar banner dan
+     | kepala subjek di sisi kanan tidak
+     | pernah tertimpa.
+     */
+    max-width: 560px;
+
+    /*
+     | TIDAK ADA padding-left besar lagi.
+     |
+     | Tombol panah ada di tepi banner (di luar
+     | container), sedangkan teks mulai tepat di
+     | garis container yang sama dengan logo
+     | navbar. Padding 72px membuat teks mulai
+     | terlalu ke kanan.
+     */
+    padding-right: 0;
+    padding-left: 0;
+
+    text-align: left;
+
+    pointer-events: auto;
+}
+
+
+/* ---------- 7. EYEBROW / LABEL KECIL ---------- */
+
+.hero-subtitle {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+
+    gap: 10px;
+
+    margin-bottom: 14px;
+
+    /* 0.8rem, huruf kapital, letter-spacing 0.15em */
+    font-size: 0.8rem;
+    font-weight: 700;
+
+    text-transform: uppercase;
+    letter-spacing: .15em;
+
+    line-height: 1.4;
+
+    /* Emas dari palet logo. */
+    color: var(--color-accent, #f1f300);
+
+    text-shadow:
+        0 1px 3px rgba(8, 12, 24, .60),
+        0 6px 22px rgba(8, 12, 24, .45);
+}
+
+/*
+ | TIDAK ADA garis kuning di sebelah kiri.
+ |
+ | Garis ::before yang dulu ada sudah
+ | dihapus. Eyebrow tetap tampil sebagai
+ | teks kuning rata kiri.
+ */
+
+
+/* ---------- 8. JUDUL ---------- */
+
+.hero-title {
+    margin: 0 0 14px;
+
+    /*
+     | Tipografi fluid sesuai permintaan:
+     | clamp(2rem, 2.4vw + 0.9rem, 3.1rem)
+     */
+    font-size: clamp(2rem, 2.4vw + 0.9rem, 3.1rem);
+    font-weight: 700;
+
+    line-height: 1.12;
+
+    letter-spacing: -.01em;
+
+    color: #ffffff;
+
+    /*
+     | Maksimal 3 baris.
+     |
+     | + 4px untuk menampung ascender/descender
+     | glyph yang sedikit keluar dari line box.
+     */
+    max-height: calc(1.12em * 3 + 4px);
+
+    /*
+     | text-wrap: balance membuat tinggi
+     | baris lebih rata (tidak ada baris
+     | pertama yang cuma satu kata).
+     */
+    text-wrap: balance;
+
+    /*
+     | Kata panjang / judul tanpa spasi tetap
+     | boleh turun baris, tidak memotong di
+     | tepi banner.
+     */
+    overflow-wrap: break-word;
+    word-break: normal;
+
+    /* Ruang kecil di bawah supaya descender
+       huruf terakhir tidak ikut terpotong. */
+    padding-bottom: 2px;
+
+    overflow: hidden;
+
+    text-shadow:
+        0 1px 3px rgba(8, 12, 24, .70),
+        0 10px 34px rgba(8, 12, 24, .55);
+}
+
+/*
+ | Aksen kuning pada KATA KUNCI di judul.
+ |
+ | Ditambahkan lewat ::after? Tidak - ::after
+ | tidak bisa menandai sebagian teks.
+ |
+ | Solusinya: judul dibungkus span
+ | .hero-title-accent di Blade. Bila markup
+ | belum memakai span, aksen ini dilewati
+ | (judul tetap terbaca utuh).
+ */
+.hero-title .hero-title-accent {
+    color: var(--color-accent, #f1f300);
+}
+
+
+/* ---------- 9. DESKRIPSI ---------- */
+
+.hero-description {
+    margin: 18px 0 0;
+
+    font-size: 1.05rem;
+
+    line-height: 1.65;
+
+    color: rgba(255, 255, 255, .88);
+
+    /* Supaya tidak terlalu lebar dan tetap
+       fokus di area kiri banner. */
+    max-width: 480px;
+
+    overflow-wrap: break-word;
+
+    /* Maksimal 3 baris. */
+    max-height: calc(1.65em * 3);
+
+    overflow: hidden;
+
+    text-shadow:
+        0 1px 3px rgba(8, 12, 24, .70),
+        0 6px 22px rgba(8, 12, 24, .45);
+}
+
+
+/* ---------- 10. TOMBOL AKSI ---------- */
+
+.hero-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    /* Jarak 28px di bawah paragraf. */
+    margin: 28px 0 0;
+
+    min-height: 46px;
+
+    padding: .7rem 1.6rem;
+
+    font-size: clamp(0.82rem, 1vw, 0.95rem);
+    font-weight: 700;
+
+    border-radius: 999px;
+
+    /*
+     | Tombol utama emas, teks navy.
+     | Kontrasnya jauh di atas batas WCAG AA.
+     */
+    background: var(--color-accent, #f1f300);
+    border: 1px solid var(--color-accent, #f1f300);
+
+    color: var(--color-primary-dark, #1e2270);
+
+    box-shadow:
+        0 8px 24px rgba(201, 199, 0, .28);
+
+    transition:
+        background-color 200ms ease,
+        border-color 200ms ease,
+        color 200ms ease,
+        transform 200ms ease,
+        box-shadow 200ms ease;
+}
+
+.hero-button:hover,
+.hero-button:focus-visible {
+    background: var(--color-accent-dark, #c9c700);
+    border-color: var(--color-accent-dark, #c9c700);
+
+    color: #ffffff;
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 12px 28px rgba(0, 0, 0, .28);
+
+    outline: none;
+}
+
+.hero-button:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 3px;
+}
+
+/*
+ | Tombol sekunder: outline putih.
+ |
+ | Dipakai kalau ada dua tombol aksi
+ | (mis. "Hubungi Kami" + "Selengkapnya").
+ */
+.hero-button-secondary {
+    background: transparent;
+
+    border: 1px solid rgba(255, 255, 255, .6);
+
+    color: #ffffff;
+
+    box-shadow: none;
+}
+
+.hero-button-secondary:hover,
+.hero-button-secondary:focus-visible {
+    background: rgba(255, 255, 255, .14);
+
+    border-color: #ffffff;
+
+    color: #ffffff;
+
+    transform: translateY(-2px);
+
+    box-shadow: none;
+}
+
+
+/* ---------- 11. TOMBOL PANAH ---------- */
+
+/*
+ | ATURAN SAMA untuk prev & next.
+ |
+ | Kedua tombol identik: bulat, navy semi
+ | transparan, border putih, ikon putih.
+ |
+ | Hover: emas dengan ikon navy.
+ */
+.hero-carousel .hero-control,
+.hero-carousel .carousel-control-prev,
+.hero-carousel .carousel-control-next {
+    position: absolute;
+
+    /* Vertikal di tengah banner. */
+    top: 50%;
+    bottom: auto;
+
+    /* Override width Bootstrap (15%). */
+    width: 52px;
+    height: 52px;
+
+    margin: 0;
+    padding: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    /* Di atas overlay dan teks. */
+    z-index: 10;
+
+    /* Background navy semi transparan. */
+    background: rgba(15, 23, 70, .55);
+
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+
+    border: 1px solid rgba(255, 255, 255, .35);
+
+    border-radius: 50%;
+
+    color: #ffffff;
+
+    font-size: 20px;
+    line-height: 1;
+
+    opacity: 1;
+
+    /* Selalu bisa diklik, tidak keluar banner. */
+    pointer-events: auto;
+
+    transition:
+        background-color 200ms ease,
+        border-color 200ms ease,
+        color 200ms ease,
+        transform 200ms ease;
+}
+
+/* Kiri: menempel di tepi banner. */
+.hero-carousel .hero-control-prev,
+.hero-carousel .carousel-control-prev {
+    left: clamp(12px, 2vw, 32px);
+
+    right: auto;
+}
+
+/* Kanan: menempel di tepi banner. */
+.hero-carousel .hero-control-next,
+.hero-carousel .carousel-control-next {
+    right: clamp(12px, 2vw, 32px);
+
+    left: auto;
+}
+
+.hero-carousel .hero-control-prev,
+.hero-carousel .hero-control-next {
+    transform: translateY(-50%);
+}
+
+/*
+ | Hover: emas dengan ikon navy.
+ |
+ | PENTING: hanya :hover yang memberi
+ | warna emas, BUKAN :focus.
+ |
+ | Sebelumnya :focus-visible ikut diberi
+ | emas. Setelah tombol diklik, elemen itu
+ | tetap fokus sehingga warna emas
+ | "menempel" dan tidak kembali normal
+ | walau kursor sudah berpindah.
+ |
+ | Sekarang fokus keyboard ditangani
+ | terpisah lewat ring :focus-visible.
+ */
+.hero-carousel .hero-control:hover,
+.hero-carousel .carousel-control-prev:hover,
+.hero-carousel .carousel-control-next:hover {
+    background: var(--color-accent, #f1f300);
+
+    border-color: var(--color-accent, #f1f300);
+
+    color: var(--color-primary-dark, #1e2270);
+
+    opacity: 1;
+
+    outline: none;
+
+    transform: translateY(-50%) scale(1.06);
+}
+
+.hero-carousel .hero-control:hover i,
+.hero-carousel .carousel-control-prev:hover i,
+.hero-carousel .carousel-control-next:hover i {
+    color: var(--color-primary-dark, #1e2270);
+}
+
+/*
+ | Fokus keyboard: ring putih, BUKAN
+ | perubahan warna tombol.
+ */
+.hero-carousel .hero-control:focus-visible,
+.hero-carousel .carousel-control-prev:focus-visible,
+.hero-carousel .carousel-control-next:focus-visible {
+    outline: 2px solid #ffffff;
+
+    outline-offset: 3px;
+}
+
+/*
+ | Klik (mouse) tidak boleh menyisakan
+ | warna emas. :focus tanpa :focus-visible
+ | sengaja tidak diberi gaya warna.
+ */
+.hero-carousel .hero-control:focus,
+.hero-carousel .carousel-control-prev:focus,
+.hero-carousel .carousel-control-next:focus {
+    outline: none;
+}
+
+.hero-carousel .hero-control:active {
+    transform: translateY(-50%) scale(.96);
+}
+
+/* Tombol panah disable oleh Bootstrap */
+.hero-carousel .hero-control.disabled {
+    opacity: .35;
+}
+
+/* Ikon panah Bootstrap disembunyikan,
+   dipakai ikon Bootstrap Icons. */
+.hero-carousel .hero-control-prev-icon,
+.hero-carousel .hero-control-next-icon,
+.hero-carousel .carousel-control-prev-icon,
+.hero-carousel .carousel-control-next-icon {
+    display: none;
+}
+
+/* Ikon di dalam tombol selalu putih
+   (kecuali saat hover jadi navy di atas
+   emas). */
+.hero-carousel .hero-control i {
+    color: #ffffff;
+
+    transition: color 200ms ease;
+}
+
+
+/* ---------- 12. INDIKATOR SLIDE (TENGAH) ---------- */
+
+/*
+ | HANYA ADA SATU SET INDIKATOR YANG TAMPIL
+ | pada satu waktu.
+ |
+ | Di HTML ada DUA set:
+ |
+ |  1. .hero-indicators--desktop  (di luar
+ |     carousel) -> dipakai >= 992px
+ |  2. .hero-indicators--mobile   (di dalam
+ |     blok teks tiap slide) -> dipakai < 992px
+ |
+ | DULU set mobile TIDAK disembunyikan di
+ | desktop, jadi keduanya tampil
+ | bersamaan (terlihat 2 set / 6 tombol).
+ |
+ | Aturan di bawah memastikan hanya satu
+ | yang terlihat sesuai breakpoint.
+ */
+
+
+
+/*
+ | Tiga pill seragam, DI TENGAH horizontal
+ | bagian bawah banner di SEMUA ukuran
+ | layar.
+ |
+ | Bentuk:
+ |   tinggi 6px
+ |   lebar  24px (nonaktif, putih transparan)
+ |   lebar  44px (aktif, emas)
+ |   radius 999px
+ |   jarak 8px
+ */
+.hero-carousel .hero-indicators,
+.hero-carousel .carousel-indicators {
+    position: absolute;
+
+    z-index: 5;
+
+    /* Di tengah horizontal, bawah banner. */
+    bottom: clamp(20px, 3vw, 36px);
+
+    left: 50%;
+    right: auto;
+
+    transform: translateX(-50%);
+
+    /* Reset bawaan Bootstrap. */
+    margin: 0;
+    padding: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+}
+
+/*
+ | Tombol indikator: pill POLOS.
+ |
+ | PENTING: design-system.css (dimuat
+ | SETELAH hero.css) memberi
+ | .carousel-indicators button:
+ |   min-height: 24px
+ |   padding: 10px 0
+ |   background-clip: content-box
+ |
+ | Itulah penyebab indikator aktif jadi
+ | bulatan/oval besar dan terlihat
+ | berstrip.
+ |
+ | Semua itu dikembalikan di sini:
+ | min-width/min-height 0, padding 0,
+ | background-clip border-box.
+ */
+.hero-carousel .hero-indicators button,
+.hero-carousel .carousel-indicators button {
+    position: relative;
+
+    /* Bentuk visual: pill tipis polos. */
+    width: 24px;
+    height: 6px;
+
+    min-width: 0;
+    min-height: 0;
+
+    margin: 0;
+
+    padding: 0;
+
+    border: 0;
+
+    border-radius: 999px;
+
+    background: rgba(255, 255, 255, .5);
+
+    /* Background penuh, bukan content-box
+       (bukan berstrip). */
+    background-clip: border-box;
+    -webkit-background-clip: border-box;
+
+    opacity: 1;
+
+    flex: none;
+
+    transition:
+        width 300ms ease,
+        background-color 300ms ease;
+}
+
+.hero-carousel .hero-indicators button.active,
+.hero-carousel .carousel-indicators button.active {
+    /* Aktif: lebih panjang + emas. */
+    width: 44px;
+
+    height: 6px;
+
+    border-radius: 999px;
+
+    background: var(--color-accent, #f1f300);
+}
+
+.hero-carousel .hero-indicators button:focus-visible,
+.hero-carousel .carousel-indicators button:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 4px;
+}
+
+/*
+ | Set MOBILE disembunyikan di desktop.
+ |
+ | PENTING: aturan ini ditulis SESUDAH
+ | aturan dasar .hero-carousel .hero-
+ | indicators { display:flex } dan memakai
+ | 3 kelas supaya spesifisitasnya pasti
+ | lebih tinggi.
+ |
+ | DULU aturan ini diletakkan SEBELUM
+ | aturan dasar, sehingga kalah spesifisitas
+ | (sama-sama 2 kelas) dan set mobile tetap
+ | tampil -> muncul DUA set indikator.
+ */
+.hero-carousel .carousel-inner .hero-indicators--mobile {
+    display: none;
+}
+
+
+/* =====================================================
+   13. LAYAR KECIL DESKTOP (992 - 1199px)
+   =====================================================
+   | Rentang ini MASIH termasuk desktop
+   | (>= 992px), jadi aturan tipografi &
+   | alignment UTAMA tetap dipakai.
+   |
+   | Yang diubah di sini hanya tinggi banner
+   | supaya tidak terlalu tinggi di monitor
+   | kecil, dan ukuran tombol sedikit lebih
+   | kecil supaya tidak menindih teks.
+   |==================================================== */
+
+@media (max-width: 1199.98px) {
+
+    .hero-section {
+        --hero-bottom-pad:
+            clamp(56px, 8vh, 76px);
+    }
+
+    /*
+     | Tinggi banner sedikit lebih pendek
+     | di monitor kecil.
+     */
+    .hero-carousel {
+        min-height: clamp(480px, 72vh, 680px);
+    }
+
+    /*
+     | Tombol panah sedikit lebih kecil
+     | supaya tidak menutupi teks.
+     */
+    .hero-carousel .hero-control,
+    .hero-carousel .carousel-control-prev,
+    .hero-carousel .carousel-control-next {
+        width: 46px;
+        height: 46px;
+
+        font-size: 19px;
+    }
+
+    /*
+     | PENTING: jangan set padding-left di
+     | sini.
+     |
+     | Blok teks harus mulai di garis container
+     | yang SAMA dengan logo navbar. Padding
+     | 56px membuat teks bergeser ke kanan
+     | dan tidak sejajar dengan logo.
+     */
+    .hero-caption-inner {
+        max-width: 560px;
+
+        padding-right: 0;
+        padding-left: 0;
+    }
+}
+
+
+/* =====================================================
+   14. MOBILE & TABLET (< 992px) - KARTU VERTIKAL
+   =====================================================
+   | Banner jadi satu kartu rapi dari atas
+   | ke bawah:
+   |
+   |   [1] AREA GAMBAR
+   |       aspect-ratio 4/3 (mobile)
+   |                 16/9 (tablet)
+   |       object-position: center 25%
+   |
+   |   [2] BLOK TEKS (latar TRANSPARAN)
+   |       melekat di dasar banner, teksnya
+   |       menumpang di atas foto
+   |       TEKS -> INDIKATOR (alur normal)
+   |
+   | PERBAIKAN UTAMA:
+   |
+   | - Indikator pindah KE DALAM blok teks
+   |   dengan position:static. Sebelumnya
+   |   absolute di atas banner sehingga
+   |   menimpa paragraf.
+   |
+   | - Indikator aktif jadi pill 44px emas.
+   |   Sebelumnya min-height 24px dari
+   |   design-system.css + border-radius
+   |   999px membuat bentuknya jadi bulatan
+   |   besar.
+   |
+   | - Gambar punya aspect-ratio sendiri,
+   |   tidak pendek lagi.
+   |
+   | - Blok teks punya min-height supaya
+   |   tinggi banner tidak melompat saat
+   |   slide berganti.
+   |==================================================== */
+
+@media (max-width: 991.98px) {
+
+    .hero-section {
+        /* Banner menempel langsung ke bawah
+           navbar tanpa ruang kosong. */
+        --hero-top-pad: 0;
+
+        --hero-bottom-pad: 0;
+
+        /*
+         | Ruang atas = tinggi navbar.
+         |
+         | PENTING: spacing.css (dimuat SETELAH
+         | hero.css) menyetel
+         | .hero-section { padding-top: 0 }
+         | supaya banner tidak terlihat ada
+         | ruang kosong.
+         |
+         | Tapi di mobile/tablet banner ini
+         | kartu vertikal: area gambar punya
+         | aspect-ratio sendiri. Kalau banner
+         | dimulai di y=0, bagian atas gambar
+         | (kepala subjek) TERTUTUP navbar fixed.
+         |
+         | Selector di bawah (body .hero-section)
+         | lebih kuat dari aturan spacing.css
+         | supaya banner mulai tepat di bawah
+         | navbar dan kepala subjek terlihat
+         | penuh.
+         */
+        padding-top: var(--nav-h, 82px);
+    }
+
+    /*
+     | Selector lebih kuat (2 elemen + 1 kelas)
+     | supaya mengalahkan
+     | spacing.css .hero-section { padding-top: 0 }
+     | yang dimuat SETELAH hero.css.
+     */
+    body .hero-section {
+        padding-top: var(--nav-h, 82px);
+    }
+
+    .hero-carousel {
+        /* Tinggi banner mobile.
+         |
+         | svh (small viewport height) dipakai
+         | supaya tinggi banner tidak terpengaruh
+         | address bar browser yang muncul saat
+         | halaman digeser.
+         */
+        min-height: clamp(380px, 62svh, 520px);
+    }
+
+    @supports not (height: 62svh) {
+
+        .hero-carousel {
+            min-height: clamp(380px, 62vh, 520px);
+        }
+    }
+
+    .hero-carousel .carousel-inner {
+        min-height: inherit;
+    }
+
+    .hero-carousel .carousel-item.active {
+        display: flex;
+
+        align-items: stretch;
+    }
+
+    /*
+     | ---------- [1] AREA GAMBAR ----------
+     |
+     | Foto memenuhi SELURUH banner
+     | (position:absolute, inset:0) supaya
+     | blok teksnya yang transparan bisa
+     | menumpang di atas foto.
+     |
+     | margin/padding 0 supaya tidak ada
+     | celah putih di atas atau samping.
+     */
+    .hero-media {
+        position: absolute;
+
+        inset: 0;
+
+        flex: none;
+
+        display: block;
+
+        width: 100%;
+        height: 100%;
+
+        margin: 0;
+        padding: 0;
+
+        overflow: hidden;
+    }
+
+    .hero-image {
+        /* Fokus ke wajah subjek. Bisa
+           diatur per slide lewat --focus-y. */
+        object-position: center var(--focus-y, 30%);
+    }
+
+    /*
+     | Overlay di mobile/tablet.
+     |
+     | Blok teksnya transparan dan menumpang
+     | di atas foto, jadi gradasi navy di bawah
+     | WAJIB ADA supaya teks putih & emas
+     | tetap terbaca.
+     */
+    .hero-overlay {
+        background:
+            linear-gradient(
+                0deg,
+                rgba(15, 23, 70, .92) 0%,
+                rgba(15, 23, 70, .70) 32%,
+                rgba(15, 23, 70, .30) 55%,
+                rgba(15, 23, 70, 0) 75%
+            );
+    }
+
+    /*
+     | ---------- [2] BLOK TEKS (TRANSPARAN) ----------
+     |
+     | Latar blok teks TRANSPARAN - tidak ada
+     | kotak warna lagi.
+     |
+     | Karena teksnya tetap putih & emas
+     | (warna awal), blok teksnya harus
+     | MENYAMBUNG di atas foto, bukan di
+     | bawahnya. Kalau blok teksnya ada di
+     | bawah foto dengan latar transparan,
+     | teks putih akan hilang di atas
+     | halaman yang putih.
+     |
+     | Jadi:
+     |  - .hero-media jadi absolut (foto
+     |    memenuhi banner)
+     |  - .hero-caption menempel di dasar
+     |    banner, teksnya di atas foto
+     |  - .hero-overlay memberi gradasi navy
+     |    di bawah supaya teks putihnya
+     |    tetap terbaca
+     */
+    .hero-caption {
+        position: absolute;
+
+        /*
+         | top:auto WAJIB ditulis ulang.
+         |
+         | Aturan dasar memberi top:auto, tapi
+         | bersama min-height:inherit (lihat
+         | bawah) blok ini meregang setinggi
+         | banner dan top-nya jadi 0px, sehingga
+         | teks muncul di ATAS.
+         */
+        top: auto;
+
+        right: 0;
+        bottom: 0;
+        left: 0;
+
+        z-index: 3;
+
+        display: flex;
+
+        align-items: flex-start;
+        justify-content: flex-start;
+
+        text-align: left;
+
+        /*
+         | Ruleset dasar memakai min-height:inherit
+         | supaya blok teks setinggi banner.
+         |
+         | Di sini blok teksnya MELETAK di atas
+         | foto (bukan di bawah), jadi tingginya
+         | mengikuti isi dan menempel di dasar
+         | banner lewat bottom:0.
+         */
+        min-height: 0;
+
+        height: auto;
+
+        /* TIDAK ADA lagi kotak: latar transparan
+           dan tanpa sudut membulat. */
+        margin-top: 0;
+
+        border-radius: 0;
+
+        background: transparent;
+
+        /*
+         | Padding kiri-kanan = --space-gutter,
+         | sama persis dengan container navbar.
+         | Jadi teks banner mulai di garis yang
+         | sama dengan logo navbar.
+         |
+         | Bawah cukup 24px karena indikator
+         | slide ada di dalam alur teks.
+         */
+        padding:
+            20px
+            var(--space-gutter, 1.5rem)
+            24px
+            var(--space-gutter, 1.5rem);
+    }
+
+    .hero-caption .hero-container {
+        padding: 0;
+    }
+
+    .hero-caption-inner {
+        display: flex;
+        flex-direction: column;
+
+        width: 100%;
+        max-width: 100%;
+
+        padding: 0;
+
+        text-align: left;
+    }
+
+    /*
+     | Eyebrow: 0.7rem, kapital, satu baris,
+     | TANPA garis dekoratif.
+     |
+     | Warnanya emas dari palet logo. Teksnya
+     | menumpang di atas foto yang sudah
+     | diberi gradasi navy, jadi tetap
+     | terbaca.
+     */
+    .hero-subtitle {
+        display: inline-block;
+
+        max-width: 100%;
+
+        margin-bottom: 8px;
+
+        font-size: 0.7rem;
+
+        letter-spacing: .12em;
+
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+
+        color: var(--color-accent, #f1f300);
+
+        text-shadow:
+            0 1px 3px rgba(8, 12, 24, .60),
+            0 6px 22px rgba(8, 12, 24, .45);
+    }
+
+    /*
+     | Judul: tampil utuh, maksimal 3 baris,
+     | tanpa line-clamp.
+     */
+    .hero-title {
+        margin-bottom: 0;
+
+        font-size: clamp(1.4rem, 5.6vw, 1.95rem);
+
+        line-height: 1.18;
+
+        max-width: 100%;
+
+        max-height: calc(1.18em * 3 + 4px);
+
+        padding-bottom: 0;
+
+        color: #ffffff;
+
+        text-shadow:
+            0 1px 3px rgba(8, 12, 24, .70),
+            0 10px 34px rgba(8, 12, 24, .55);
+    }
+
+    /*
+     | Aksen kata kunci pada judul: emas dari
+     | palet logo.
+     */
+    .hero-title .hero-title-accent {
+        color: var(--color-accent, #f1f300);
+    }
+
+    /*
+     | Paragraf: 3 baris (line-clamp),
+     | margin-top 10px.
+     */
+    .hero-description {
+        display: -webkit-box;
+
+        -webkit-line-clamp: 3;
+        line-clamp: 3;
+
+        -webkit-box-orient: vertical;
+
+        margin: 12px 0 0;
+
+        font-size: 0.92rem;
+
+        line-height: 1.6;
+
+        color: rgba(255, 255, 255, .88);
+
+        /*
+         | TIDAK ADA max-height.
+         |
+         | Max-height + overflow:hidden memotong
+         | kalimat di tengah baris. Dengan
+         | -webkit-line-clamp, teks berhenti
+         | di batas baris utuh dan diberi
+         | elipsis.
+         */
+        max-height: none;
+        height: auto;
+
+        overflow: hidden;
+
+        text-shadow:
+            0 1px 3px rgba(8, 12, 24, .70),
+            0 6px 22px rgba(8, 12, 24, .45);
+    }
+
+    .hero-button {
+        margin-top: 16px;
+
+        margin-bottom: 0;
+
+        min-height: 42px;
+
+        padding: .55rem 1.2rem;
+
+        font-size: .82rem;
+    }
+
+    /*
+     | Tombol sekunder: outline putih.
+     |
+     | Teksnya menumpang di atas foto dengan
+     | gradasi navy, jadi outline putih tetap
+     | terlihat.
+     */
+    .hero-button-secondary {
+        background: transparent;
+
+        border-color: rgba(255, 255, 255, .6);
+
+        color: #ffffff;
+    }
+
+    .hero-button-secondary:hover,
+    .hero-button-secondary:focus-visible {
+        background: rgba(255, 255, 255, .14);
+
+        border-color: #ffffff;
+
+        color: #ffffff;
+    }
+
+    /*
+     | Fokus tombol: ring putih (teksnya di atas
+     | foto dengan gradasi navy).
+     */
+    .hero-button:focus-visible {
+        outline-color: #ffffff;
+    }
+
+    /*
+     | ---------- [3] INDIKATOR DI DALAM BLOK TEKS ----------
+     |
+     | position:static -> alur normal,
+     | LETAKNYA SETELAH paragraf.
+     |
+     | Karena itu TIDAK PERNAH menyentuh
+     | teks.
+     */
+    .hero-carousel .carousel-inner .hero-indicators--mobile {
+        position: static;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        gap: 8px;
+
+        margin: 18px 0 0;
+        padding: 0 0 4px;
+
+        /* Reset total gaya bawaan Bootstrap. */
+        width: auto;
+        height: auto;
+
+        bottom: auto;
+        left: auto;
+        right: auto;
+
+        transform: none;
+    }
+
+    /*
+     | Reset total gaya tombol indikator.
+     |
+     | PENTING: design-system.css (dimuat
+     | SETELAH hero.css) memberi
+     | min-height:24px + padding:10px 0 +
+     | background-clip:content-box pada
+     | .carousel-indicators button.
+     |
+     | Itulah penyebab indikator aktif jadi
+     | bulatan kuning besar. Di sini semua
+     | itu dikembalikan supaya bentuknya
+     | pill 6px yang rata.
+     */
+    .hero-carousel .carousel-inner .hero-indicators--mobile button {
+        position: relative;
+
+        /* Bentuk pill 6px. */
+        width: 24px;
+        height: 6px;
+
+        min-width: 0;
+        min-height: 0;
+
+        margin: 0;
+        padding: 0;
+
+        border: 0;
+        border-radius: 999px;
+
+        /*
+         | Nonaktif: putih transparan.
+         |
+         | Indikatornya sekarang menumpang di atas
+         | foto (yang sudah digradien navy),
+         | jadi warna putih tetap terlihat.
+         */
+        background: rgba(255, 255, 255, .5);
+
+        background-clip: border-box;
+
+        opacity: 1;
+
+        flex: none;
+
+        transition:
+            width .3s ease,
+            background-color .3s ease;
+    }
+
+    /* Aktif: pill kuning emas, TIDAK bulatan. */
+    .hero-carousel .carousel-inner .hero-indicators--mobile button.active {
+        width: 44px;
+        height: 6px;
+
+        border-radius: 999px;
+
+        /*
+         | Emas TERANG dari logo (#f1f300).
+         |
+         | Di atas gradasi navy kontrasnya
+         | 8.8:1, jadi tetap tegas.
+         */
+        background: var(--color-accent, #f1f300);
+
+        transform: none;
+    }
+
+    /*
+     | ::before tidak dipakai lagi di mode
+     | mobile (shape digambar langsung oleh
+     | elemennya).
+     */
+    .hero-carousel .carousel-inner .hero-indicators--mobile button::before {
+        content: none;
+    }
+
+    /*
+     | ---------- [4] TOMBOL PANAH ----------
+     |
+     | 38px, lebih kontras dari sebelumnya,
+     | di TENGAH VERTIKAL AREA GAMBAR.
+     |
+     | --hero-img-h diisi hero.js dengan
+     | tinggi .hero-media yang aktif.
+     |
+     | Di desktop --hero-img-h = tinggi
+     | banner (media absolute inset:0), jadi
+     | tombol tetap di tengah banner.
+     */
+    .hero-carousel .hero-control {
+        width: 38px;
+        height: 38px;
+
+        font-size: 17px;
+
+        /* Fallback kalau JS belum mengisi. */
+        top: calc(var(--hero-img-h, 100%) / 2);
+
+        /* Lebih pekat supaya tombol jelas di
+           atas foto terang. */
+        background: rgba(15, 23, 70, .8);
+
+        border: 1px solid rgba(255, 255, 255, .45);
+
+        opacity: 1;
+    }
+
+    .hero-carousel .hero-control-prev {
+        left: 12px;
+    }
+
+    .hero-carousel .hero-control-next {
+        right: 12px;
+    }
+
+    /*
+     | Set indikator versi desktop disembunyikan
+     | di mobile & tablet.
+     */
+    .hero-indicators--desktop {
+        display: none !important;
+    }
+}
+
+
+/* =====================================================
+   14b. TABLET (768 - 991px)
+   =====================================================
+   | Struktur sama seperti mobile, hanya
+   | tinggi banner dan ukuran teks yang
+   | lebih besar.
+   |==================================================== */
+
+@media (min-width: 768px) and (max-width: 991.98px) {
+
+    .hero-carousel {
+        /* Tablet: banner sedikit lebih tinggi
+           karena teksnya menumpang di atas
+           foto. */
+        min-height: clamp(440px, 68svh, 600px);
+    }
+
+    .hero-caption {
+        padding:
+            28px
+            var(--space-gutter, 1.5rem)
+            28px
+            var(--space-gutter, 1.5rem);
+    }
+
+    .hero-title {
+        font-size: clamp(1.8rem, 3.2vw + 0.5rem, 2.5rem);
+
+        line-height: 1.18;
+    }
+
+    .hero-description {
+        font-size: 1rem;
+
+        line-height: 1.6;
+
+        -webkit-line-clamp: 3;
+        line-clamp: 3;
+    }
+
+    .hero-subtitle {
+        font-size: 0.75rem;
+    }
+}
+
+
+/* =====================================================
+   16. MOBILE KECIL (< 400px)
+   ===================================================== */
+
+@media (max-width: 399.98px) {
+
+    .hero-carousel {
+        min-height: clamp(360px, 60svh, 500px);
+    }
+
+    .hero-caption {
+        padding:
+            18px
+            var(--space-gutter, 1.5rem)
+            20px
+            var(--space-gutter, 1.5rem);
+    }
+
+    .hero-title {
+        font-size: clamp(1.3rem, 5.4vw, 1.7rem);
+
+        max-height: calc(1.2em * 3 + 4px);
+    }
+
+    .hero-subtitle {
+        font-size: 0.66rem;
+
+        letter-spacing: .11em;
+    }
+
+    .hero-carousel .hero-control {
+        width: 36px;
+        height: 36px;
+
+        font-size: 16px;
+    }
+
+    .hero-carousel .hero-control-prev {
+        left: 10px;
+    }
+
+    .hero-carousel .hero-control-next {
+        right: 10px;
+    }
+}
+
+
+/* =====================================================
+   17. MOBILE SANGAT KECIL (< 576px)
+   =====================================================
+   | Paragraf dipersingkat jadi 2 baris
+   | (line-clamp) supaya blok teks tidak
+   | terlalu tinggi.
+   |====================================================*/
+
+@media (max-width: 575.98px) {
+
+    .hero-description {
+        -webkit-line-clamp: 2;
+        line-clamp: 2;
+    }
+}
+
+
+/* =====================================================
+   17b. LAYAR SANGAT KECIL (< 360px)
+   =====================================================
+   | Di layar paling sempit, paragraf
+   | disembunyikan supaya banner tetap
+   | ringkas dan kepala subjek terlihat
+   | penuh.
+   |====================================================*/
+
+@media (max-width: 359.98px) {
+
+    .hero-description {
+        display: none;
+    }
+}
+
+
+/* =====================================================
+   18. LAYAR SENTIL (A11Y)
+   ===================================================== */
+
+@media (hover: none) {
+
+    /* Di perangkat sentil tombol panah tetap
+       ditampilkan; ada swipe sebagai alternatif. */
+    .hero-carousel .hero-control {
+        opacity: .85;
+    }
+}
+
+
+/* =====================================================
+   20. ANIMASI TEKS SLIDE
+   =====================================================
+   | Saat slide aktif, elemen teks muncul
+   | berurutan dengan fade-up:
+   |
+   |   opacity 0 -> 1
+   |   translateY 24px -> 0
+   |   durasi 600ms
+   |   jeda antar elemen 100ms
+   |
+   | Animasi ini dipicu oleh class .is-active
+   | pada .carousel-item (Bootstrap sudah
+   | manages class itu).
+   |==================================================== */
+
+.hero-carousel .carousel-item.active .hero-subtitle,
+.hero-carousel .carousel-item.active .hero-title,
+.hero-carousel .carousel-item.active .hero-description,
+.hero-carousel .carousel-item.active .hero-button {
+    animation: hero-text-fade-up 600ms var(--ease-out, ease) both;
+}
+
+.hero-carousel .carousel-item.active .hero-title {
+    animation-delay: 100ms;
+}
+
+.hero-carousel .carousel-item.active .hero-description {
+    animation-delay: 200ms;
+}
+
+.hero-carousel .carousel-item.active .hero-button {
+    animation-delay: 300ms;
+}
+
+@keyframes hero-text-fade-up {
+
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =====================================================
+   21. ZOOM HALUS GAMBAR SLIDE
+   =====================================================
+   | Gambar zoom perlahan dari 1.06 ke 1
+   | selama 6 detik.
+   |
+   | PENTING: zoom ini BERJALAN WAKTU, bukan
+   | terikat posisi scroll. Jadi gambar tetap
+   | bergerak normal bersama halaman.
+   |==================================================== */
+
+.hero-carousel .hero-image {
+    animation: hero-image-zoom 6s ease-out both;
+}
+
+@keyframes hero-image-zoom {
+
+    from {
+        transform: scale(1.06);
+    }
+
+    to {
+        transform: scale(1);
+    }
+}
+
+
+/* =====================================================
+   22. HORMATI REDUCED MOTION
+   =====================================================
+   | Semua animasi dimatikan kalau pengguna
+   | meminta pengurangan gerakan.
+   |==================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .hero-carousel .hero-image {
+        animation: none !important;
+
+        transform: none !important;
+    }
+
+    .hero-carousel .carousel-item.active .hero-subtitle,
+    .hero-carousel .carousel-item.active .hero-title,
+    .hero-carousel .carousel-item.active .hero-description,
+    .hero-carousel .carousel-item.active .hero-button {
+        animation: none !important;
+
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}

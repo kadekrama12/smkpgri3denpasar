@@ -1,0 +1,689 @@
+/* =====================================================
+   FIX SECTION "GAYA SERAGAM SETIAP HARI"
+   =====================================================
+   | Masalah:
+   | 1. Foto terlalu besar. Foto seragam
+   |    berorientasi portrait (2:3), sedangkan
+   |    grid memberi kolom 1.3fr sehingga
+   |    lebarnya ~60% layar dan tingginya
+   |    bisa lebih dari 800px.
+   | 2. Tidak ada batas max-width / max-height
+   |    jadi di layar lebar (laptop, desktop,
+   |    smart TV) foto ikut membesar.
+   | 3. Kolom kanan hanya berisi teks pendek
+   |    sehingga terlihat kosong dan tidak
+   |    seimbang.
+   |
+   | Solusi:
+   |  - Batas ukuran foto per breakpoint
+   |    (tinggi tetap, lebar boleh memanjang).
+   |  - object-fit: contain supaya foto di-zoom
+   |    out: seluruh seragam (kepala sampai kaki)
+   |    terlihat utuh, tidak terpotong.
+   |  - Latar kabur (::before) dari foto yang
+   |    sama menutup ruang kosong di kiri &
+   |    kanan, jadi card tetap terisi penuh.
+   |  - object-position: center supaya
+   |    wajah siswa tetap terlihat.
+   |  - Container dibatasi max-width.
+   |  - Dua kolom seimbang dengan align-items
+   |    center dan gap yang jelas.
+   |
+   | File ini dimuat paling akhir supaya
+   | menang atas aturan .uniform-* yang
+   | lebih umum di style.css / polish.css.
+   |====================================================*/
+
+.uniform-section {
+    padding: 64px 0;
+
+    background:
+        linear-gradient(
+            180deg,
+            #ffffff 0%,
+            #f8f9ff 100%
+        );
+}
+
+/* ---------- CONTAINER ---------- */
+
+/*
+ | Konten tidak boleh melebar di layar
+ | besar (smart TV / 4K). Bootstrap .container
+ | sudah punya max-width, tapi di sini
+ | dikunci lagi supaya jelas.
+ */
+.uniform-section > .container {
+    max-width: 1260px;
+
+    margin-right: auto;
+    margin-left: auto;
+}
+
+/* ---------- JUDUL ---------- */
+
+.uniform-heading {
+    max-width: 700px;
+
+    margin-bottom: 36px;
+}
+
+.uniform-heading .section-title {
+    font-size:
+        clamp(1.75rem, 2.5vw + 1rem, 3rem);
+}
+
+/* ---------- LAYOUT 2 KOLOM ---------- */
+
+.uniform-slider {
+    display: grid;
+
+    /*
+     | Dua kolom sama besar (1fr 1fr) - posisi
+     | kolom teks TIDAK berubah dari semula.
+     |
+     | Yang diperbaiki hanya lebar fotonya
+     | (lihat .uniform-image-wrapper): foto
+     | sebelumnya hanya 340px di dalam kolom
+     | ~584px, jadi ada ~240px ruang kosong
+     | di sebelah kanannya.
+     */
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1fr);
+
+    gap: 48px;
+
+    align-items: center;
+}
+
+/* ---------- FOTO ---------- */
+
+.uniform-image-wrapper {
+    position: relative;
+
+    overflow: hidden;
+
+    /*
+     | Lebar maksimal foto.
+     |
+     | Foto TIDAK ikut membesar mengikuti
+     | lebar layar. Yang diperlebar hanya
+     | lebar horizontalnya, tinggi tetap
+     | seperti semula (510px) supaya foto
+     | tidak jadi terlalu besar.
+     */
+    max-width: 520px;
+
+    width: 100%;
+
+    /*
+     | TINGGI foto TETAP, lebarnya boleh lebih
+     | panjang ke kanan.
+     |
+     | PENTING: tinggi ditulis sebagai "height"
+     | (nilai pasti), bukan "max-height" saja.
+     | Dengan tinggi yang pasti, <picture> dan
+     | <img> di dalamnya bisa memakai
+     | height: 100% dan object-fit: contain
+     | benar-benar menampilkan SELURUH foto
+     | (kepala sampai kaki) tanpa terpotong.
+     |
+     | Kalau hanya max-height, tinggi card
+     | jadi "auto" (mengikuti isi) sehingga
+     | <img> tetap setinggi rasio aslinya
+     | (780px) dan DIGESER oleh overflow,
+     | akibatnya kepala dan kaki model
+     | terpotong.
+     */
+    height: 510px;
+
+    /* Rasio tidak dipakai lagi, tinggi dan
+       lebar dikontrol langsung oleh height
+       dan max-width. */
+    aspect-ratio: auto;
+
+    /* Jaga agar tidak memaksa kolom melebar. */
+    min-width: 0;
+
+    border-radius: 24px;
+
+    /*
+     | Warna netral gelap sebagai cadangan.
+     | Kalau foto belum selesai dimuat, tidak
+     | ada area putih yang terlihat.
+     */
+    background: #1f2937;
+
+    box-shadow:
+        0 18px 48px rgba(15, 23, 42, .12);
+}
+
+/* =====================================================
+   B. LATAR KABUR (MENAISI RUANG KIRI & KANAN)
+   =====================================================
+   | FOTO SERAGAM BERORIENTASI POTRAIT (2/3),
+   | menampilkan siswa dari kepala sampai kaki.
+   |
+   |  - object-fit: COVER  -> card ikut memotong
+   |    foto, kepala dan kaki model terpotong.
+   |
+   |  - object-fit: CONTAIN -> seluruh foto
+   |    terlihat utuh, tapi muncul ruang kosong
+   |    di kiri & kanan (foto hanya 340px di
+   |    dalam card selebar 520px).
+   |
+   | SOLUSI: pakai CONTAIN untuk foto, lalu
+   | isi ruang kosong itu dengan LATAR KABUR
+   | dari foto yang sama (--uniform-bg, diisi
+   | oleh JS dengan URL foto yang sedang
+   | ditampilkan).
+   |
+   | Hasil: seluruh seragam terlihat utuh dan
+   | card tetap terisi penuh - tidak ada ruang
+   | kosong menganga.
+   |====================================================*/
+
+.uniform-image-wrapper::before {
+    content: '';
+
+    position: absolute;
+
+    /*
+     | Blek sedikit ke luar supaya tepi
+     | blur tidak terlihat di dalam card.
+     */
+    inset: -34px;
+
+    z-index: 0;
+
+    /* Warna cadangan kalau foto belum dimuat. */
+    background-color: #1f2937;
+
+    /*
+     | Variabel ini diisi JavaScript (script.js)
+     | memakai URL foto yang SEDANG dimuat, jadi
+     | latarnya selalu sama dengan fotonya dan
+     | tidak menambah request gambar baru
+     | (file yang sama sudah ada di cache).
+     */
+    background-image: var(--uniform-bg, none);
+
+    background-size: cover;
+    background-position: center center;
+
+    filter: blur(20px) saturate(1.15);
+
+    transform: scale(1.04);
+
+    pointer-events: none;
+}
+
+/* =====================================================
+   A. FOTO FULL BLEED (MENGISI SELURUH CARD)
+   =====================================================
+   | PENYEBAB RUANG PUTIH DI SISI KIRI & KANAN:
+   |
+   | <picture> adalah elemen INLINE. Browser
+   | memberi <picture> kotak konten dengan
+   | clientWidth = 0, sehingga height: 100%
+   | pada <img> di dalamnya tidak punya
+   | acuan yang pasti.
+   |
+   | Akibatnya <img> dilayout di dalam inline
+   | formatting context dan lebarnya menjadi
+   | lebih kecil dari card. Akibatnya card
+   | menampilkan latar putih di kedua sisi
+   | foto.
+   |
+   | SOLUSI:
+   |  1. <picture> dijadikan block dan
+   |     mengisi 100% wrapper.
+   |  2. <img> memakai width/height 100%
+   |     + object-fit: contain (foto di-zoom
+   |     out, seluruh seragam terlihat utuh).
+   |  3. Wrapper memakai overflow: hidden
+   |     + border-radius supaya foto ikut
+   |     membulat, dan ::before berisi latar
+   |     kabur yang menutup ruang kosong di
+   |     sisi kiri & kanan.
+   |====================================================*/
+
+.uniform-image-wrapper > picture {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    /*
+     | Di atas latar kabur (::before) supaya
+     | foto utuh menutupi bagian tengah
+     | card, sedangkan sisi kiri & kanan
+     | tetap menampilkan latar kabur.
+     */
+    position: relative;
+
+    z-index: 1;
+
+    margin: 0;
+    padding: 0;
+
+    /* Mencegah <source> menambah tinggi. */
+    line-height: 0;
+
+    overflow: hidden;
+}
+
+.uniform-image {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    max-width: 100%;
+
+    /*
+     | CONTAIN = FOTO DI-"ZOOM OUT".
+     |
+     | Seluruh foto (kepala sampai kaki model)
+     | terlihat utuh, tidak ada bagian yang
+     | terpotong. Ruang kosong di kiri & kanan
+     | ditutup oleh latar kabur (::before).
+     |
+     | 'center' dipakai supaya model berada
+     | di tengah card. Nilai ini bisa diganti
+     | per slide lewat style inline
+     | object_position.
+     */
+    object-fit: contain;
+
+    object-position: center center;
+
+    transition:
+        opacity .3s ease,
+        transform .5s ease;
+}
+
+.uniform-image:hover {
+    /* Zoom sangat halus supaya seragam tetap
+       terlihat utuh saat kursor di atas foto. */
+    transform: scale(1.01);
+}
+
+/* =====================================================
+   B. OVERLAY & TOMBOL DI DALAM CARD
+   =====================================================
+   | 1. Gradien tipis di bagian bawah foto
+   |    supaya badge "01 KATEGORI SENIN" tetap
+   |    terbaca di atas foto yang terang.
+   |
+   | 2. Tombol prev/next diberi gaya SERAGAM
+   |    (kiri dan kanan sama persis), berada
+   |    di dalam card, vertikal di tengah.
+   |====================================================*/
+
+/*
+ | Gradien bawah.
+ */
+.uniform-image-wrapper::after {
+    content: '';
+
+    position: absolute;
+    inset: auto 0 0 0;
+
+    /* Hanya bagian bawah yang gelap. */
+    height: 45%;
+
+    z-index: 2;
+
+    pointer-events: none;
+
+    background:
+        linear-gradient(
+            0deg,
+            rgba(15, 23, 42, .55) 0%,
+            rgba(15, 23, 42, .28) 45%,
+            rgba(15, 23, 42, 0) 100%
+        );
+}
+
+/* ---------- TOMBOL PREV / NEXT ---------- */
+
+.uniform-arrow {
+    position: absolute;
+
+    top: 50%;
+
+    /* Gaya seragam untuk kiri dan kanan. */
+    width: 44px;
+    height: 44px;
+
+    margin: 0;
+    padding: 0;
+
+    transform: translateY(-50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    /* Tanpa border supaya kiri & kanan sama. */
+    border: 1px solid rgba(255, 255, 255, .55);
+
+    border-radius: 50%;
+
+    /* Latar putih semi transparan. */
+    background: rgba(255, 255, 255, .90);
+
+    /* Ikon gelap supaya jelas di atas foto. */
+    color: #111827;
+
+    font-size: 18px;
+    line-height: 1;
+
+    box-shadow:
+        0 6px 18px rgba(15, 23, 42, .22);
+
+    /* Di atas gradien dan badge. */
+    z-index: 10;
+
+    transition:
+        background-color .25s ease,
+        color .25s ease,
+        transform .25s ease,
+        border-color .25s ease;
+}
+
+.uniform-arrow:hover,
+.uniform-arrow:focus-visible {
+    background: var(--primary);
+
+    border-color: var(--primary);
+
+    color: #ffffff;
+
+    transform:
+        translateY(-50%)
+        scale(1.06);
+
+    outline: none;
+}
+
+.uniform-prev {
+    left: 12px;
+}
+
+.uniform-next {
+    right: 12px;
+}
+
+/* ---------- BADGE KATEGORI ---------- */
+
+.uniform-day-card {
+    position: absolute;
+
+    left: 16px;
+    bottom: 16px;
+
+    z-index: 5;
+
+    /* Badge tidak boleh terpotong. */
+    max-width: calc(100% - 32px);
+}
+
+/* ---------- PLACEHOLDER ---------- */
+
+.uniform-image-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    min-height: 260px;
+
+    /* Di atas latar kabur (::before). */
+    position: relative;
+
+    z-index: 1;
+
+    background:
+        linear-gradient(135deg, #f1f5f9, #e2e8f0);
+
+    color: #94a3b8;
+
+    font-size: 13px;
+    text-align: center;
+}
+
+/* ---------- KOLOM TEKS ---------- */
+
+.uniform-content {
+    min-width: 0;
+
+    padding-right: 0;
+}
+
+.uniform-content h3 {
+    font-size:
+        clamp(1.25rem, 1.4vw + 0.7rem, 1.85rem);
+}
+
+/* =====================================================
+   BREAKPOINT: TABLET (768 - 1199px)
+   ===================================================== */
+
+@media (max-width: 1199.98px) {
+
+    .uniform-section {
+        padding: 56px 0;
+    }
+
+    .uniform-slider {
+        gap: 40px;
+    }
+
+    .uniform-image-wrapper {
+        /* Lebar memanjang, tinggi tetap. */
+        max-width: 440px;
+
+        height: 510px;
+
+        border-radius: 22px;
+    }
+
+    /* =====================================================
+       SEMUA ISI DI TENGAH (TABLET & MOBILE)
+       =====================================================
+       | Di tablet dan mobile, seluruh bagian
+       | section seragam dibuat terpusat:
+       |   - judul + deskripsi
+       |   - foto
+       |   - teks jadwal
+       |   - deretan tombol hari
+       |   - kotak info
+       |
+       | Tampilan desktop (>= 1200px) TIDAK
+       | diubah, tetap rata kiri seperti
+       | semula.
+       |====================================================*/
+
+    /* Judul & deskripsi di tengah */
+    .uniform-heading {
+        margin-right: auto;
+        margin-left: auto;
+
+        text-align: center;
+    }
+
+    .uniform-heading .section-description {
+        margin-right: auto;
+        margin-left: auto;
+    }
+
+    /* Foto di tengah kolomnya */
+    .uniform-image-wrapper {
+        margin-right: auto;
+        margin-left: auto;
+    }
+
+    /* Teks jadwal di tengah */
+    .uniform-content {
+        text-align: center;
+    }
+
+    /* Deretan tombol hari di tengah */
+    .uniform-days {
+        justify-content: center;
+
+        /* Kalau tidak muat, tombol turun baris
+           dan tetap terpusat. */
+        flex-wrap: wrap;
+    }
+
+    /* Kotak info di tengah */
+    .uniform-note {
+        justify-content: center;
+
+        text-align: center;
+    }
+
+}
+
+/* =====================================================
+   BREAKPOINT: MOBILE (< 768px)
+   =====================================================
+   | Satu kolom: judul, deskripsi, lalu foto
+   | di bawahnya dengan ukuran dibatasi.
+   |
+   | Rasio tetap 2/3 (sama dengan foto) agar
+   | model terlihat full body dan foto tetap
+   | memenuhi card tanpa ruang putih.
+   |====================================================*/
+
+@media (max-width: 767.98px) {
+
+    .uniform-section {
+        padding: 48px 0;
+    }
+
+    .uniform-heading {
+        margin-bottom: 28px;
+    }
+
+    .uniform-slider {
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 28px;
+    }
+
+    .uniform-image-wrapper {
+        /*
+         | Rasio 2/3 dijaga (340 x 510) supaya
+         | foto potret memenuhi card tanpa ruang
+         | kosong dan kaki model tidak terpotong.
+         |
+         | Tinggi ditulis pasti (height) agar
+         | <img> benar-benar mengikuti tinggi
+         | card sehingga object-fit: contain
+         | menampilkan seluruh foto.
+         */
+        max-width: 340px;
+
+        height: 510px;
+
+        aspect-ratio: auto;
+
+        border-radius: 20px;
+    }
+
+    .uniform-content {
+        /* Teks tetap di tengah, sama seperti
+           aturan tablet di atas. */
+        text-align: center;
+    }
+
+    /*
+     | Di HP, lebar baris tombol sama dengan
+     | lebar container (satu kolom). Tombol
+     | dikecilkan sedikit supaya Tujuh tombol
+     | hari muat dalam satu baris dan tetap
+     | terpusat. Kalau tidak muat, tombol
+     | turun baris (flex-wrap) dan tetap
+     | di tengah.
+     */
+    .uniform-days {
+        gap: 4px;
+    }
+
+    .uniform-day-btn {
+        width: 44px;
+    }
+
+}
+
+@media (max-width: 399.98px) {
+
+    .uniform-image-wrapper {
+        /* 450 / 1.5 = 300 (rasio tetap 2/3) */
+        max-width: 300px;
+
+        height: 450px;
+
+        border-radius: 18px;
+    }
+
+}
+
+/* =====================================================
+   BREAKPOINT: LAYAR BESAR / SMART TV (>= 1920px)
+   =====================================================
+   | Di layar sangat lebar, foto tetap
+   | dibatasi. Section juga dibatasi
+   | max-width supaya konten tidak
+   | terpenjarah.
+   |====================================================*/
+
+@media (min-width: 1920px) {
+
+    .uniform-section {
+        padding: 72px 0;
+    }
+
+    .uniform-section > .container {
+        max-width: 1320px;
+    }
+
+    .uniform-slider {
+        gap: 64px;
+    }
+
+    .uniform-image-wrapper {
+        /* Lebar memanjang, tinggi tetap. */
+        max-width: 560px;
+
+        height: 510px;
+
+        border-radius: 28px;
+    }
+
+}
+
+/* =====================================================
+   JARING PENGAMAN ANTI OVERFLOW
+   =====================================================
+   | max-width pada .uniform-image-wrapper
+   | SENGAJA TIDAK diubah jadi 100% di sini.
+   |
+   | Aturan batas lebar (420px / 480px)
+   | harus tetap berlaku supaya foto tidak
+   | membesar di layar lebar. Yang perlu
+   | dijamin hanya elemen di DALAM wrapper
+   | tidak melebihi lebarnya.
+   |====================================================*/
+
+.uniform-image,
+.uniform-content,
+.uniform-days {
+    max-width: 100%;
+}

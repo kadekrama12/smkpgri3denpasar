@@ -1,0 +1,102 @@
+/* =====================================================
+   OVERFLOW FIX
+   =====================================================
+   | Mencegah halaman punya scroll horizontal
+   | di layar kecil.
+   |
+   | Isi file ini DIHAPUS saat hero banner
+   | dirapikan: aturan tombol carousel yang
+   | pernah ada di sini bentrok dengan
+   | hero.css.
+   |
+   | Yang tersisa adalah normalisasi umum
+   | yang aman dan tidak bentrok dengan
+   | file lain:
+   |  1. Mencegah elemen melebar melebihi
+   |     lebar layar.
+   |  2. Memastikan .row berada di dalam
+   |     .container.
+   |  3. Memastikan track slider boleh
+   |     menyusut (min-width: 0).
+   |
+   | Palet & token mengikuti design-system.css.
+   |==================================================== */
+
+
+/* ---------- 1. ELEMEN TIDAK BOLEH MELAWAN LEBAR LAYAR ---------- */
+
+.hero-section,
+.hero-carousel,
+.hero-carousel .carousel-inner,
+.hero-carousel .carousel-item,
+.hero-carousel picture {
+    width: 100%;
+    max-width: 100%;
+}
+
+/*
+ | .carousel-inner punya tinggi eksplisit,
+ | jadi posisinya absolut supaya teksnya
+ | tidak menambah tinggi banner.
+ */
+.hero-carousel .carousel-inner {
+    overflow: hidden;
+}
+
+
+/* ---------- 2. SLIDER YANG BISA DIGESER ---------- */
+
+/*
+ | .uniform-image-wrapper memakai aspect-ratio
+ | + tinggi tetap. Di dalam grid, track kolom
+ | mendapat lebar minimum dari rule itu,
+ | sehingga kolom melebar melebihi .container
+ | pada layar kecil (360px).
+ |
+ | min-width: 0 membuat track boleh menyusut.
+ */
+.uniform-slider > * {
+    min-width: 0;
+}
+
+/*
+ | Track galeri dan program adalah container
+ | scroll horizontal. Lebarnya boleh melebihi
+ | viewport karena itu memang behavior yang
+ | disengaja (bisa digeser sideways).
+ */
+.gallery-track,
+.program-photo-track {
+    max-width: 100%;
+}
+
+
+/* ---------- 3. GAMBAR & MEDIA ---------- */
+
+img,
+video,
+iframe,
+embed,
+object {
+    max-width: 100%;
+}
+
+img,
+video {
+    height: auto;
+}
+
+
+/* ---------- 4. TABEL PANJANG ---------- */
+
+/*
+ | Tabel yang lebar (mis. jadwal, data
+ | admin) boleh digeser sendiri, bukan
+ | membuat halaman ikut scroll horizontal.
+ */
+.table-responsive {
+    max-width: 100%;
+    overflow-x: auto;
+
+    -webkit-overflow-scrolling: touch;
+}

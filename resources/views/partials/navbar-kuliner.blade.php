@@ -1,4 +1,11 @@
-<nav class="navbar navbar-expand-lg culinary-navbar">
+{{--
+    | navbar-expand-xl : menu penuh pada
+    | lebar >= 1200px. Pada 1200-1279px
+    | dipaksa collapsed lewat CSS
+    | supaya batasnya tepat 1280px.
+--}}
+
+<nav class="navbar navbar-expand-xl culinary-navbar">
 
     <div class="container">
 

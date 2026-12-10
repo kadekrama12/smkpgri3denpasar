@@ -23,6 +23,11 @@
 
         <div class="alumni-hero-content">
 
+            <x-breadcrumb :items="[
+                ['label' => 'Humas', 'url' => null],
+                ['label' => 'Alumni', 'url' => null],
+            ]" />
+
             <div class="section-label">
                 JEJAK ALUMNI
             </div>
@@ -107,21 +112,14 @@
                 Semua Alumni
             </button>
 
-
-            <button
-                class="alumni-filter-btn"
-                data-filter="perhotelan"
-            >
-                Perhotelan
-            </button>
-
-
-            <button
-                class="alumni-filter-btn"
-                data-filter="kuliner"
-            >
-                Kuliner
-            </button>
+            @foreach ($items->pluck('program')->filter()->unique() as $program)
+                <button
+                    class="alumni-filter-btn"
+                    data-filter="{{ Str::slug($program) }}"
+                >
+                    {{ Str::headline($program) }}
+                </button>
+            @endforeach
 
         </div>
 
@@ -133,142 +131,74 @@
 
         <div class="row g-4 alumni-grid">
 
+            @forelse ($items as $item)
 
-            {{-- ALUMNI 1 --}}
+                <div
+                    class="col-lg-4 col-md-6 alumni-item"
+                    data-category="{{ Str::slug($item->program) }}"
+                >
 
-            <div
-                class="col-lg-4 col-md-6 alumni-item"
-                data-category="perhotelan"
-            >
+                    <div class="alumni-card">
 
-                <div class="alumni-card">
+                        <div class="alumni-photo">
 
-                    <div class="alumni-photo">
+                            @if ($item->foto)
+                                <img
+                                    src="{{ asset('storage/' . $item->foto) }}"
+                                    alt="{{ $item->nama }}"
+                                >
+                            @endif
 
-                        <img
-                            src="{{ asset('assets/images/alumni/alumni-1.jpg') }}"
-                            alt="Foto Alumni"
-                        >
-
-                        <div class="alumni-batch">
-                            Angkatan 2021
-                        </div>
-
-                    </div>
-
-
-                    <div class="alumni-content">
-
-                        <div class="alumni-major">
-                            PERHOTELAN
-                        </div>
-
-
-                        <h3>
-                            Nama Alumni 1
-                        </h3>
-
-
-                        <div class="alumni-career">
-
-                            <i class="bi bi-briefcase-fill"></i>
-
-                            <span>
-                                Front Office Staff
-                                -
-                                Hotel di Bali
-                            </span>
+                            @if ($item->tahun_lulus)
+                                <div class="alumni-batch">
+                                    Angkatan {{ $item->tahun_lulus }}
+                                </div>
+                            @endif
 
                         </div>
 
 
-                        <div class="alumni-testimonial">
+                        <div class="alumni-content">
 
-                            <i class="bi bi-quote"></i>
-
-                            <p>
-
-                                Selama bersekolah di SMK PGRI 3 Denpasar,
-                                saya mendapatkan banyak pengalaman,
-                                terutama dalam praktik dan bekerja sama
-                                dengan teman. Pembelajaran yang saya
-                                dapatkan sangat membantu ketika memasuki
-                                dunia kerja.
-
-                            </p>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
+                            @if ($item->program)
+                                <div class="alumni-major">
+                                    {{ Str::upper($item->program) }}
+                                </div>
+                            @endif
 
 
-
-            {{-- ALUMNI 2 --}}
-
-            <div
-                class="col-lg-4 col-md-6 alumni-item"
-                data-category="kuliner"
-            >
-
-                <div class="alumni-card">
-
-                    <div class="alumni-photo">
-
-                        <img
-                            src="{{ asset('assets/images/alumni/alumni-2.jpg') }}"
-                            alt="Foto Alumni"
-                        >
-
-                        <div class="alumni-batch">
-                            Angkatan 2022
-                        </div>
-
-                    </div>
+                            <h3>
+                                {{ $item->nama }}
+                            </h3>
 
 
-                    <div class="alumni-content">
+                            @if ($item->jabatan || $item->perusahaan)
+                                <div class="alumni-career">
 
-                        <div class="alumni-major">
-                            KULINER
-                        </div>
+                                    <i class="bi bi-briefcase-fill"></i>
 
+                                    <span>
+                                        {{ collect([
+                                            $item->jabatan,
+                                            $item->perusahaan,
+                                        ])->filter()->join(' - ') }}
+                                    </span>
 
-                        <h3>
-                            Nama Alumni 2
-                        </h3>
-
-
-                        <div class="alumni-career">
-
-                            <i class="bi bi-mortarboard-fill"></i>
-
-                            <span>
-                                Mahasiswa
-                                -
-                                Perguruan Tinggi
-                            </span>
-
-                        </div>
+                                </div>
+                            @endif
 
 
-                        <div class="alumni-testimonial">
+                            @if ($item->testimoni)
+                                <div class="alumni-testimonial">
 
-                            <i class="bi bi-quote"></i>
+                                    <i class="bi bi-quote"></i>
 
-                            <p>
+                                    <p>
+                                        {{ $item->testimoni }}
+                                    </p>
 
-                                Sekolah memberikan saya dasar
-                                keterampilan yang sangat berguna
-                                untuk melanjutkan pendidikan.
-                                Saya belajar bukan hanya tentang
-                                memasak, tetapi juga disiplin,
-                                tanggung jawab, dan kreativitas.
-
-                            </p>
+                                </div>
+                            @endif
 
                         </div>
 
@@ -276,298 +206,49 @@
 
                 </div>
 
-            </div>
+            @empty
 
+                <div class="col-12">
 
+                    <div class="text-center py-5">
 
-            {{-- ALUMNI 3 --}}
+                        <i class="bi bi-people
+                                  display-4 text-muted"></i>
 
-            <div
-                class="col-lg-4 col-md-6 alumni-item"
-                data-category="perhotelan"
-            >
-
-                <div class="alumni-card">
-
-                    <div class="alumni-photo">
-
-                        <img
-                            src="{{ asset('assets/images/alumni/alumni-3.jpg') }}"
-                            alt="Foto Alumni"
-                        >
-
-                        <div class="alumni-batch">
-                            Angkatan 2020
-                        </div>
-
-                    </div>
-
-
-                    <div class="alumni-content">
-
-                        <div class="alumni-major">
-                            PERHOTELAN
-                        </div>
-
-
-                        <h3>
-                            Nama Alumni 3
+                        <h3 class="mt-3">
+                            Belum Ada Data Alumni
                         </h3>
 
-
-                        <div class="alumni-career">
-
-                            <i class="bi bi-briefcase-fill"></i>
-
-                            <span>
-                                Hotel Staff
-                                -
-                                Hospitality Industry
-                            </span>
-
-                        </div>
-
-
-                        <div class="alumni-testimonial">
-
-                            <i class="bi bi-quote"></i>
-
-                            <p>
-
-                                Guru-guru memberikan banyak pengalaman
-                                yang membuat saya lebih percaya diri.
-                                Praktik dan kegiatan sekolah menjadi
-                                bekal penting ketika saya mulai bekerja
-                                di industri hospitality.
-
-                            </p>
-
-                        </div>
+                        <p class="text-muted">
+                            Data alumni dapat dikelola
+                            melalui Dashboard Admin.
+                        </p>
 
                     </div>
 
                 </div>
 
-            </div>
-
-
-
-            {{-- ALUMNI 4 --}}
-
-            <div
-                class="col-lg-4 col-md-6 alumni-item"
-                data-category="kuliner"
-            >
-
-                <div class="alumni-card">
-
-                    <div class="alumni-photo">
-
-                        <img
-                            src="{{ asset('assets/images/alumni/alumni-4.jpg') }}"
-                            alt="Foto Alumni"
-                        >
-
-                        <div class="alumni-batch">
-                            Angkatan 2021
-                        </div>
-
-                    </div>
-
-
-                    <div class="alumni-content">
-
-                        <div class="alumni-major">
-                            KULINER
-                        </div>
-
-
-                        <h3>
-                            Nama Alumni 4
-                        </h3>
-
-
-                        <div class="alumni-career">
-
-                            <i class="bi bi-shop"></i>
-
-                            <span>
-                                Entrepreneur
-                                -
-                                Usaha Kuliner
-                            </span>
-
-                        </div>
-
-
-                        <div class="alumni-testimonial">
-
-                            <i class="bi bi-quote"></i>
-
-                            <p>
-
-                                Saya belajar banyak hal di sekolah,
-                                terutama tentang bagaimana mengolah
-                                makanan dengan baik dan bagaimana
-                                membangun kreativitas. Pengalaman
-                                tersebut menjadi modal untuk memulai
-                                usaha kuliner saya sendiri.
-
-                            </p>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-
-
-            {{-- ALUMNI 5 --}}
-
-            <div
-                class="col-lg-4 col-md-6 alumni-item"
-                data-category="perhotelan"
-            >
-
-                <div class="alumni-card">
-
-                    <div class="alumni-photo">
-
-                        <img
-                            src="{{ asset('assets/images/alumni/alumni-5.jpg') }}"
-                            alt="Foto Alumni"
-                        >
-
-                        <div class="alumni-batch">
-                            Angkatan 2022
-                        </div>
-
-                    </div>
-
-
-                    <div class="alumni-content">
-
-                        <div class="alumni-major">
-                            PERHOTELAN
-                        </div>
-
-
-                        <h3>
-                            Nama Alumni 5
-                        </h3>
-
-
-                        <div class="alumni-career">
-
-                            <i class="bi bi-briefcase-fill"></i>
-
-                            <span>
-                                Guest Service
-                                -
-                                Hotel & Resort
-                            </span>
-
-                        </div>
-
-
-                        <div class="alumni-testimonial">
-
-                            <i class="bi bi-quote"></i>
-
-                            <p>
-
-                                Saya sangat bersyukur pernah belajar
-                                di SMK PGRI 3 Denpasar. Banyak pengalaman
-                                yang membentuk saya menjadi lebih
-                                disiplin, percaya diri, dan siap
-                                menghadapi dunia kerja.
-
-                            </p>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-
-
-            {{-- ALUMNI 6 --}}
-
-            <div
-                class="col-lg-4 col-md-6 alumni-item"
-                data-category="kuliner"
-            >
-
-                <div class="alumni-card">
-
-                    <div class="alumni-photo">
-
-                        <img
-                            src="{{ asset('assets/images/alumni/alumni-6.jpg') }}"
-                            alt="Foto Alumni"
-                        >
-
-                        <div class="alumni-batch">
-                            Angkatan 2020
-                        </div>
-
-                    </div>
-
-
-                    <div class="alumni-content">
-
-                        <div class="alumni-major">
-                            KULINER
-                        </div>
-
-
-                        <h3>
-                            Nama Alumni 6
-                        </h3>
-
-
-                        <div class="alumni-career">
-
-                            <i class="bi bi-mortarboard-fill"></i>
-
-                            <span>
-                                Mahasiswa
-                                -
-                                Program Studi Kuliner
-                            </span>
-
-                        </div>
-
-
-                        <div class="alumni-testimonial">
-
-                            <i class="bi bi-quote"></i>
-
-                            <p>
-
-                                Pengalaman praktik selama sekolah
-                                membuat saya lebih memahami dunia
-                                kuliner. Saya juga belajar bahwa
-                                ketelitian, kebersihan, dan kreativitas
-                                sangat penting dalam bidang ini.
-
-                            </p>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
+            @endforelse
 
         </div>
+
+
+        {{-- PAGINASI --}}
+
+        @if ($items->hasPages())
+
+            {{-- PAGINASI
+                 Hanya muncul kalau data
+                 lebih dari 6.
+            --}}
+            <nav class="alumni-pagination"
+                 aria-label="Navigasi halaman alumni">
+
+                {{ $items->onEachSide(1)->links() }}
+
+            </nav>
+
+        @endif
 
     </div>
 

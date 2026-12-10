@@ -1,0 +1,1340 @@
+/*
+ |--------------------------------------------------------------------------
+ | TOMBOL FLOATING + CHAT TRIGRISKA AI
+ |--------------------------------------------------------------------------
+ |
+ | Berisi dua tombol mengambang dan panel chat:
+ |
+ |  1. .float-ai   : Trigriska AI (kanan bawah)
+ |  2. .ai-panel   : panel chat
+ |
+ | Warna: navy + kuning dari logo sekolah.
+ | hijau hanya untuk WhatsApp (warna resminya).
+ |
+ */
+
+:root {
+    --wa-green: #25d366;
+    --wa-green-dark: #1ebe5a;
+    --float-gap: clamp(16px, 2.4vw, 32px);
+    --float-size: 56px;
+    --float-size-mobile: 52px;
+
+    /* Jarak tombol dari bawah layar. Agak naik
+       supaya tidak menempel di tepi bawah dan
+       tidak menutupi isi halaman. */
+    --float-bottom: clamp(20px, 3vw, 42px);
+
+    /* Tinggi area yang terlihat + tinggi keyboard
+       virtual. Diisi oleh JavaScript. */
+    --ai-vh: 100dvh;
+    --ai-kb: 0px;
+
+    /* Warna robot & panel */
+    --ai-navy: #1b2450;
+    --ai-navy-soft: #2b3668;
+    --ai-blue: #3f9dff;
+    --ai-line: #d9e2f5;
+    --ai-text: #1f2540;
+    --ai-muted: #7c88a8;
+    --ai-gold: #f1f300;
+}
+
+/* =====================================================
+   ROBOT TRIGRISKA AI (SVG + ANIMASI)
+   ===================================================== */
+
+.ai-robot-svg {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: visible;
+}
+
+/* Kepala */
+.ai-robot__head {
+    transform-origin: 64px 96px;
+}
+
+/* Mata: buka & tutup */
+.ai-robot__eyes--closed,
+.ai-robot__zzz {
+    opacity: 0;
+}
+
+.ai-robot__eyes--open {
+    opacity: 1;
+}
+
+/* "z z z" hanya saat tidur */
+.ai-robot__z {
+    opacity: 0;
+}
+
+/* Bayangan mengikuti kedalaman napas */
+.ai-robot__shadow {
+    transform-origin: 64px 114px;
+}
+
+/* ---------- STATE: TIDUR (idle) ---------- */
+
+.is-sleeping .ai-robot__eyes--open {
+    opacity: 0;
+}
+
+.is-sleeping .ai-robot__eyes--closed {
+    opacity: 1;
+}
+
+.is-sleeping .ai-robot__zzz {
+    opacity: 1;
+}
+
+.is-sleeping .ai-robot__z {
+    animation: ai-robot-zzz 3s ease-in-out infinite;
+}
+
+.is-sleeping .ai-robot__z--2 {
+    animation-delay: .45s;
+}
+
+.is-sleeping .ai-robot__z--3 {
+    animation-delay: .9s;
+}
+
+.is-sleeping .ai-robot__head {
+    animation: ai-robot-duduk 3.4s ease-in-out infinite;
+}
+
+.is-sleeping .ai-robot__shadow {
+    animation: ai-robot-shadow-duduk 3.4s ease-in-out infinite;
+}
+
+.is-sleeping .ai-robot__antenna-glow {
+    animation: ai-robot-antenna-redup 3.4s ease-in-out infinite;
+}
+
+/* ---------- STATE: TERBANGUN ---------- */
+
+.is-awake .ai-robot__head {
+    animation: ai-robot-mengambang 2.6s ease-in-out infinite;
+}
+
+.is-awake .ai-robot__shadow {
+    animation: ai-robot-shadow-mengambang 2.6s ease-in-out infinite;
+}
+
+.is-awake .ai-robot__antenna {
+    animation: ai-robot-antenna 1.6s ease-in-out infinite;
+}
+
+.is-awake .ai-robot__antenna-glow {
+    animation: ai-robot-antenna-glow 1.6s ease-in-out infinite;
+}
+
+.is-awake .ai-robot__hand--right {
+    transform-origin: 108px 78px;
+    animation: ai-robot-melambai 1.1s ease-in-out infinite;
+}
+
+.is-awake .ai-robot__hand--left {
+    transform-origin: 20px 78px;
+    animation: ai-robot-melambai-kiri 1.1s ease-in-out infinite;
+}
+
+.is-awake .ai-robot__smile {
+    animation: ai-robot-senyum 3.2s ease-in-out infinite;
+}
+
+/* Kedip mata saat bangun */
+.is-awake .ai-robot__eyes--open {
+    animation: ai-robot-kedip 6s ease-in-out infinite;
+}
+
+/* Robot sedang bicara (saat mengetik) */
+.ai-robot.is-talking .ai-robot__talk {
+    animation: ai-robot-ngomong .6s ease-in-out infinite;
+}
+
+.ai-robot.is-talking .ai-robot__talk:nth-child(2) {
+    animation-delay: .15s;
+}
+
+.ai-robot.is-talking .ai-robot__smile {
+    animation: ai-robot-ngomong .6s ease-in-out infinite;
+    transform-origin: 64px 75px;
+}
+
+/* ---------- KEYFRAME ---------- */
+
+@keyframes ai-robot-zzz {
+    0% {
+        opacity: 0;
+        transform: translate(0, 6px) scale(.7);
+    }
+
+    30% {
+        opacity: .95;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(10px, -16px) scale(1.15);
+    }
+}
+
+@keyframes ai-robot-duduk {
+    0%,
+    100% {
+        transform: translateY(2px) rotate(-2deg);
+    }
+
+    50% {
+        transform: translateY(4px) rotate(2deg);
+    }
+}
+
+@keyframes ai-robot-mengambang {
+    0%,
+    100% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-4px) rotate(1.5deg);
+    }
+}
+
+@keyframes ai-robot-shadow-duduk {
+    0%,
+    100% {
+        transform: scaleX(1);
+        opacity: .13;
+    }
+
+    50% {
+        transform: scaleX(.92);
+        opacity: .09;
+    }
+}
+
+@keyframes ai-robot-shadow-mengambang {
+    0%,
+    100% {
+        transform: scaleX(1);
+        opacity: .13;
+    }
+
+    50% {
+        transform: scaleX(.9);
+        opacity: .07;
+    }
+}
+
+@keyframes ai-robot-antenna {
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.25);
+    }
+}
+
+@keyframes ai-robot-antenna-glow {
+    0%,
+    100% {
+        opacity: .5;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+@keyframes ai-robot-antenna-redup {
+    0%,
+    100% {
+        opacity: .25;
+    }
+
+    50% {
+        opacity: .5;
+    }
+}
+
+@keyframes ai-robot-melambai {
+    0%,
+    100% {
+        transform: rotate(0deg) translateY(0);
+    }
+
+    30% {
+        transform: rotate(-14deg) translateY(-2px);
+    }
+
+    60% {
+        transform: rotate(12deg) translateY(-1px);
+    }
+}
+
+@keyframes ai-robot-melambai-kiri {
+    0%,
+    100% {
+        transform: rotate(0deg) translateY(0);
+    }
+
+    30% {
+        transform: rotate(10deg) translateY(-1px);
+    }
+
+    60% {
+        transform: rotate(-9deg) translateY(-2px);
+    }
+}
+
+@keyframes ai-robot-senyum {
+    0%,
+    88%,
+    100% {
+        transform: scaleX(1);
+    }
+
+    92% {
+        transform: scaleX(1.18);
+    }
+}
+
+@keyframes ai-robot-kedip {
+    0%,
+    92%,
+    100% {
+        transform: scaleY(1);
+    }
+
+    95% {
+        transform: scaleY(.08);
+    }
+}
+
+@keyframes ai-robot-ngomong {
+    0%,
+    100% {
+        opacity: .25;
+        transform: scaleY(.6);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scaleY(1.25);
+    }
+}
+/* =====================================================
+   TOMBOL TRIGRISKA AI (KIRI BAWAH)
+   ===================================================== */
+
+.float-ai {
+    position: fixed;
+
+    right: var(--float-gap);
+    bottom: var(--float-bottom);
+
+    z-index: 1000;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    height: var(--float-size);
+
+    /* TIDAK ada bentuk kotak/pil di belakang
+       logo - robotnya berdiri sendiri. */
+    padding: 0;
+
+    border: 0;
+
+    border-radius: 0;
+
+    background: transparent;
+
+    color: #ffffff;
+
+    /* Bayangan lembut supaya robot terlihat
+       di atas halaman terang. */
+    filter: drop-shadow(0 14px 22px rgba(16, 24, 48, .26));
+
+    cursor: pointer;
+
+    transition:
+        transform .2s ease,
+        filter .2s ease;
+}
+
+.float-ai:hover,
+.float-ai:focus-visible {
+    transform: translateY(-3px);
+
+    filter: drop-shadow(0 18px 28px rgba(16, 24, 48, .32));
+}
+
+.float-ai:focus-visible {
+    outline: 3px solid rgba(63, 157, 255, .55);
+    outline-offset: 6px;
+}
+
+/* Wadah robot (tanpa latar lingkaran) */
+.float-ai-icon {
+    flex: none;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 50px;
+    height: 50px;
+
+    overflow: visible;
+}
+
+.float-ai-icon .ai-robot-svg {
+    width: 50px;
+    height: 50px;
+}
+
+/* Label: gelembung kecil di samping robot */
+.float-ai-label {
+    padding: 9px 16px;
+
+    border-radius: 999px;
+
+    background: var(--ai-navy);
+    color: #ffffff;
+
+    font-size: .9375rem;
+    font-weight: 700;
+    white-space: nowrap;
+
+    box-shadow:
+        0 10px 24px rgba(16, 24, 48, .22);
+
+    transition:
+        background-color .2s ease;
+}
+
+.float-ai:hover .float-ai-label,
+.float-ai:focus-visible .float-ai-label {
+    background: #27326a;
+}
+
+/* Ikon X (saat panel terbuka) */
+.float-ai-close {
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    width: 46px;
+    height: 46px;
+
+    border-radius: 50%;
+
+    background: var(--ai-navy);
+    color: #ffffff;
+
+    box-shadow:
+        0 10px 24px rgba(16, 24, 48, .26);
+}
+
+.float-ai-close svg {
+    width: 22px;
+    height: 22px;
+}
+
+.float-ai.is-open {
+    padding: 0;
+    width: var(--float-size);
+    justify-content: center;
+}
+
+.float-ai.is-open .float-ai-label,
+.float-ai.is-open .float-ai-icon {
+    display: none;
+}
+
+.float-ai.is-open .float-ai-close {
+    display: inline-flex;
+}
+
+/* Tooltip mobile */
+.float-ai-tip {
+    position: fixed;
+
+    right: var(--float-gap);
+    bottom: calc(var(--float-bottom) + var(--float-size) + 10px);
+
+    z-index: 1001;
+
+    padding: 8px 12px;
+
+    border-radius: 10px;
+
+    background: var(--ai-navy);
+    color: #ffffff;
+
+    font-size: .8125rem;
+    font-weight: 600;
+    white-space: nowrap;
+
+    box-shadow:
+        0 10px 24px rgba(4, 8, 32, .26);
+
+    opacity: 0;
+    visibility: hidden;
+
+    transform: translateY(6px);
+
+    transition:
+        opacity .25s ease,
+        transform .25s ease,
+        visibility .25s ease;
+
+    pointer-events: none;
+}
+
+.float-ai-tip.is-visible {
+    opacity: 1;
+    visibility: visible;
+
+    transform: translateY(0);
+}
+
+
+
+/* =====================================================
+   PANEL CHAT
+   =====================================================
+   | Semua bagian panel (header, chip, input,
+   | disclaimer) TIDAK boleh dipengecilkan
+   | (flex:none). Kalau tidak, saat ruangnya
+   | mepet - misalnya keyboard HP terbuka -
+   | bagian-bagian ini saling squeez dan
+   | isinya terpotong.
+   |
+   | Yang boleh mepet hanya area pesan.
+   |====================================================*/
+
+.ai-panel-head,
+.ai-panel-chips,
+.ai-panel-form,
+.ai-panel-note {
+    flex: none;
+}
+
+
+.ai-panel {
+    position: fixed;
+
+    right: var(--float-gap);
+    bottom: calc(
+        var(--float-bottom)
+        + var(--float-size)
+        + 14px
+        + var(--ai-kb, 0px)
+    );
+
+    z-index: 1002;
+
+    display: flex;
+    flex-direction: column;
+
+    width: 380px;
+    max-width: calc(100vw - 24px);
+
+    /*
+     | Tinggi panel memakai tinggi area yang
+     | benar-benar terlihat (--ai-vh, diupdate
+     | JavaScript saat keyboard HP buka/tutup).
+     |
+     | --ai-kb = tinggi keyboard virtual, supaya
+     | panel dinaikkan dan tidak tertutup
+     | keyboard.
+     */
+    height: min(
+        660px,
+        calc(var(--ai-vh, 100dvh) - var(--nav-h, 82px) - 120px)
+    );
+
+    overflow: hidden;
+
+    /*
+     | Panel ini memakai tag <section>, sedangkan
+     | spacing.css memberi padding atas-bawah
+     | untuk semua section di halaman. Tanpa
+     | reset ini, panel punya padding ~96px
+     | dan area pesannya jadi sangat pendek.
+     */
+    margin: 0;
+    padding: 0;
+
+    border: 1px solid var(--ai-line);
+
+    border-radius: 20px;
+
+    background: #ffffff;
+
+    box-shadow:
+        0 24px 60px rgba(18, 25, 55, .22);
+
+    font-size: .9375rem;
+
+    animation: ai-panel-in .22s ease-out;
+}
+
+.ai-panel[hidden] {
+    display: none;
+}
+
+@keyframes ai-panel-in {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* ---------- HEADER ---------- */
+
+.ai-panel-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 14px 14px 14px 16px;
+
+    background: #ffffff;
+
+    border-bottom: 1px solid var(--ai-line);
+}
+
+.ai-panel-avatar {
+    flex: none;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 50px;
+    height: 50px;
+
+    /* Tanpa lingkaran latar: robot berdiri
+       sendiri di header yang berwarna putih. */
+    overflow: visible;
+}
+
+.ai-panel-avatar .ai-robot-svg {
+    width: 48px;
+    height: 48px;
+}
+
+.ai-panel-head-text {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.ai-panel-head-text h2 {
+    margin: 0;
+
+    font-size: 1.0625rem;
+    font-weight: 800;
+    line-height: 1.2;
+
+    color: var(--ai-text);
+}
+
+.ai-panel-head-text p {
+    margin: 2px 0 0;
+
+    font-size: .75rem;
+    line-height: 1.3;
+
+    color: var(--ai-muted);
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.ai-panel-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    margin-top: 4px;
+
+    font-size: .6875rem;
+    font-weight: 600;
+
+    color: #16a34a;
+}
+
+.ai-panel-status-dot {
+    width: 8px;
+    height: 8px;
+
+    border-radius: 50%;
+
+    background: #22c55e;
+
+    box-shadow: 0 0 0 3px rgba(34, 197, 94, .18);
+}
+
+.ai-panel-new,
+.ai-panel-close {
+    flex: none;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    height: 36px;
+
+    border: 0;
+    border-radius: 10px;
+
+    background: transparent;
+
+    color: var(--ai-muted);
+
+    cursor: pointer;
+
+    transition:
+        background-color .2s ease,
+        color .2s ease;
+}
+
+.ai-panel-new:hover,
+.ai-panel-close:hover,
+.ai-panel-new:focus-visible,
+.ai-panel-close:focus-visible {
+    background: #f1f4fb;
+
+    color: var(--ai-navy);
+}
+
+.ai-panel-new svg,
+.ai-panel-close svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* ---------- PESAN ---------- */
+
+.ai-panel-body {
+    flex: 1 1 auto;
+
+    /* Boleh mengecil sampai 0 (flex default-nya
+       min-height:auto mencegah itu). */
+    min-height: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+
+    padding: 16px;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    background: #f6f8fd;
+}
+
+/* Baris pesan + avatar + waktu */
+.ai-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    max-width: 100%;
+}
+
+.ai-row--user {
+    justify-content: flex-end;
+}
+
+.ai-row__avatar {
+    flex: none;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 34px;
+    height: 34px;
+
+    /* Tanpa lingkaran latar. */
+    overflow: visible;
+}
+
+.ai-row__avatar .ai-robot-svg {
+    width: 33px;
+    height: 33px;
+}
+
+.ai-msg {
+    max-width: 84%;
+
+    padding: 11px 14px;
+
+    border-radius: 16px;
+
+    font-size: .875rem;
+    line-height: 1.55;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.ai-msg--bot {
+    order: 1;
+
+    background: #ffffff;
+    color: var(--ai-text);
+
+    border: 1px solid var(--ai-line);
+
+    border-bottom-left-radius: 6px;
+
+    box-shadow: 0 2px 8px rgba(20, 27, 61, .05);
+}
+
+.ai-msg--user {
+    order: 2;
+
+    background: var(--ai-navy);
+    color: #ffffff;
+
+    border-bottom-right-radius: 6px;
+
+    box-shadow: 0 4px 12px rgba(20, 27, 61, .16);
+}
+
+.ai-msg--error {
+    order: 1;
+
+    background: #fff6e8;
+    color: #7a4a00;
+
+    border: 1px solid #ffd9a5;
+}
+
+.ai-msg a {
+    color: var(--ai-blue);
+    text-decoration: underline;
+    overflow-wrap: anywhere;
+}
+
+.ai-msg--user a {
+    color: var(--ai-gold);
+}
+
+.ai-msg ol,
+.ai-msg ul {
+    margin: 6px 0 0;
+    padding-left: 20px;
+}
+
+.ai-msg li {
+    margin-bottom: 4px;
+}
+
+.ai-msg strong {
+    font-weight: 700;
+}
+
+/* Waktu */
+.ai-time {
+    flex: none;
+
+    order: 3;
+
+    align-self: flex-end;
+
+    margin-bottom: 2px;
+
+    font-size: .625rem;
+    color: var(--ai-muted);
+
+    white-space: nowrap;
+}
+
+/* Indikator mengetik */
+.ai-typing {
+    order: 1;
+
+    display: inline-flex;
+    gap: 4px;
+
+    padding: 12px 14px;
+
+    border-radius: 16px;
+    border-bottom-left-radius: 6px;
+
+    background: #ffffff;
+
+    border: 1px solid var(--ai-line);
+
+    box-shadow: 0 2px 8px rgba(20, 27, 61, .05);
+}
+
+.ai-typing span {
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: var(--ai-blue);
+
+    animation: ai-typing-bounce 1.1s infinite ease-in-out;
+}
+
+.ai-typing span:nth-child(2) {
+    animation-delay: .15s;
+}
+
+.ai-typing span:nth-child(3) {
+    animation-delay: .3s;
+}
+
+@keyframes ai-typing-bounce {
+
+    0%,
+    60%,
+    100% {
+        transform: translateY(0);
+        opacity: .55;
+    }
+
+    30% {
+        transform: translateY(-4px);
+        opacity: 1;
+    }
+}
+
+/* Tombol WhatsApp di dalam pesan error */
+.ai-msg a.ai-msg-wa {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    margin-top: 8px;
+
+    padding: 6px 12px;
+
+    border-radius: 999px;
+
+    background: var(--wa-green);
+    color: #ffffff;
+
+    font-size: .8125rem;
+    font-weight: 600;
+
+    /* Tombol, bukan link teks: tanpa garis bawah. */
+    text-decoration: none;
+
+    white-space: nowrap;
+}
+
+.ai-msg a.ai-msg-wa:hover,
+.ai-msg a.ai-msg-wa:focus-visible {
+    background: var(--wa-green-dark);
+
+    color: #ffffff;
+
+    text-decoration: none;
+}
+
+.ai-msg a.ai-msg-wa svg {
+    width: 16px;
+    height: 16px;
+    flex: none;
+}
+
+/* ---------- CHIP PERTANYAAN ---------- */
+
+.ai-panel-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    padding: 12px 16px;
+
+    /* TIDAK ada max-height: baris chip tidak
+       boleh terpotong di tengah. Area pesan
+       (yang bisa di-scroll) yang menyesuaikan. */
+    border-top: 1px solid var(--ai-line);
+
+    background: #ffffff;
+}
+
+.ai-chip {
+    padding: 8px 14px;
+
+    border: 1.5px solid var(--ai-blue);
+    border-radius: 999px;
+
+    background: #ffffff;
+    color: #2563eb;
+
+    font-size: .8125rem;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background-color .18s ease,
+        border-color .18s ease,
+        color .18s ease;
+}
+
+.ai-chip:hover,
+.ai-chip:focus-visible {
+    background: var(--ai-blue);
+    border-color: var(--ai-blue);
+
+    color: #ffffff;
+}
+
+/* ---------- INPUT ---------- */
+
+.ai-panel-form {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+
+    padding: 14px 16px 8px;
+
+    background: #ffffff;
+}
+
+.ai-panel-input {
+    flex: 1 1 auto;
+
+    min-height: 46px;
+    max-height: 120px;
+
+    padding: 12px 16px;
+
+    border: 1.5px solid var(--ai-blue);
+    border-radius: 24px;
+
+    background: #ffffff;
+
+    color: var(--ai-text);
+
+    font-family: inherit;
+    font-size: .9375rem;
+    line-height: 1.45;
+
+    resize: none;
+
+    overflow-y: auto;
+}
+
+.ai-panel-input::placeholder {
+    color: #9aa6c4;
+}
+
+.ai-panel-input:focus {
+    outline: none;
+
+    border-color: #1d4ed8;
+
+    box-shadow: 0 0 0 3px rgba(63, 157, 255, .18);
+}
+
+.ai-panel-send {
+    flex: none;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 46px;
+    height: 46px;
+
+    border: 0;
+    border-radius: 50%;
+
+    background: var(--ai-navy);
+    color: #ffffff;
+
+    cursor: pointer;
+
+    transition:
+        background-color .18s ease,
+        opacity .18s ease,
+        transform .18s ease;
+}
+
+.ai-panel-send:hover:not(:disabled),
+.ai-panel-send:focus-visible:not(:disabled) {
+    background: #2b3668;
+
+    transform: scale(1.05);
+}
+
+.ai-panel-send:disabled {
+    background: #c7cede;
+
+    cursor: not-allowed;
+}
+
+.ai-panel-send svg {
+    width: 19px;
+    height: 19px;
+}
+
+/* ---------- DISCLAIMER ---------- */
+
+.ai-panel-note {
+    margin: 0;
+
+    padding: 6px 16px 14px;
+
+    background: #ffffff;
+
+    color: var(--ai-muted);
+
+    font-size: .6875rem;
+    line-height: 1.45;
+    text-align: center;
+}
+
+
+/* =====================================================
+   MOBILE (< 576px)
+   ===================================================== */
+
+@media (max-width: 575.98px) {
+
+    :root {
+        --float-size: var(--float-size-mobile);
+    }
+
+    /* Tombol AI: hanya ikon robot */
+    .float-ai {
+        width: var(--float-size-mobile);
+        height: var(--float-size-mobile);
+
+        padding: 0;
+
+        justify-content: center;
+    }
+
+    .float-ai-label {
+        display: none;
+    }
+
+    .float-ai-icon {
+        width: 44px;
+        height: 44px;
+    }
+
+    .float-ai.is-open {
+        width: var(--float-size-mobile);
+    }
+
+    /* Panel: PENUH tinggi (dari bawah navbar sampai
+       tepi layar / keyboard), tapi tetap menyisakan
+       10px di kiri-kanan supaya tampilan website
+       masih terlihat.
+       --
+       | --ai-vh & --ai-kb diupdate JavaScript
+       | agar panel tidak terpotong saat keyboard
+       | HP terbuka. */
+    .ai-panel {
+        right: 10px;
+        left: 10px;
+
+        width: auto;
+        max-width: none;
+
+        bottom: calc(var(--ai-kb, 0px) + 10px);
+
+        height: calc(
+            var(--ai-vh, 100dvh) - var(--nav-h, 82px) - 10px
+        );
+
+        border-radius: 18px;
+    }
+
+    /* Tombol robot disembunyikan selama panel
+       terbuka (sudah ada tombol X di header),
+       supaya tombolnya tidak menutupi panel. */
+    body.ai-panel-open .float-ai {
+        display: none;
+    }
+
+    /* Chip jadi SATU baris yang bisa digeser.
+       Kalau dibiarkan membungkus, chip memakan
+       hampir seluruh tinggi panel dan area
+       pesan tinggal sedikit - terutama saat
+       keyboard HP terbuka. */
+    .ai-panel-chips {
+        flex-wrap: nowrap;
+
+        overflow-x: auto;
+
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .ai-panel-chips::-webkit-scrollbar {
+        display: none;
+    }
+
+    /* Fade di tepi kanan supaya chip yang
+       terpotong terbaca sebagai "bisa digeser",
+       bukan tampilan rusak. */
+    .ai-panel-chips {
+        -webkit-mask-image: linear-gradient(
+            to right,
+            #000 88%,
+            transparent 100%
+        );
+
+        mask-image: linear-gradient(
+            to right,
+            #000 88%,
+            transparent 100%
+        );
+    }
+
+    .ai-chip {
+        flex: none;
+    }
+
+    /* Chip lebih rapat supaya muat 2 baris */
+    .ai-panel-chips {
+        gap: 6px;
+        padding: 10px 12px;
+    }
+
+    .ai-chip {
+        padding: 7px 11px;
+
+        font-size: .75rem;
+    }
+
+    .ai-panel-form {
+        padding: 12px 12px 6px;
+    }
+
+    .ai-panel-body {
+        padding: 12px;
+    }
+
+    .ai-msg {
+        max-width: 88%;
+    }
+}
+
+/* Tablet (576 - 991px) */
+@media (min-width: 576px) and (max-width: 991.98px) {
+
+    .ai-panel {
+        right: var(--float-gap);
+        left: auto;
+
+        width: 360px;
+    }
+}
+
+
+/* =====================================================
+   STATE TIDUR / BANGUN PADA TOMBOL MENGAMBANG
+   =====================================================
+
+   | Robot yang tidur tampil lebih redup supaya
+   | jelas berbeda dari keadaan terbangun.
+   */
+
+.float-ai.is-sleeping .float-ai-icon {
+    opacity: .68;
+
+    filter: saturate(.6);
+}
+
+.float-ai.is-sleeping:hover .float-ai-icon,
+.float-ai.is-sleeping:focus-visible .float-ai-icon {
+    opacity: 1;
+
+    filter: saturate(1);
+}
+
+/* Robot "bangun" dengan lompatan kecil. */
+.float-ai.is-awake .float-ai-icon {
+    animation: ai-robot-bangun .6s ease;
+}
+
+@keyframes ai-robot-bangun {
+    0% {
+        transform: scale(1) rotate(0);
+    }
+
+    35% {
+        transform: scale(1.14) rotate(-5deg);
+    }
+
+    70% {
+        transform: scale(.97) rotate(2deg);
+    }
+
+    100% {
+        transform: scale(1) rotate(0);
+    }
+}
+
+
+/* =====================================================
+   AKSESIBILITAS
+   ===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .float-ai,
+    .float-ai-tip {
+        transition: none;
+    }
+
+    .float-ai.is-awake .float-ai-icon {
+        animation: none;
+    }
+
+    .ai-panel {
+        animation: none;
+    }
+
+    .ai-typing span {
+        animation: none;
+    }
+
+    /* Robot tidak bergerak, tapi state mata
+       (buka / tutup) tetap terlihat. */
+    .ai-robot__head,
+    .ai-robot__shadow,
+    .ai-robot__antenna,
+    .ai-robot__antenna-glow,
+    .ai-robot__hand,
+    .ai-robot__smile,
+    .ai-robot__eyes--open,
+    .ai-robot__z {
+        animation: none !important;
+    }
+}

@@ -44,5 +44,24 @@ class RouteServiceProvider extends ServiceProvider
         RateLimiter::for('api', function (Request $request) {
             return Limit::perMinute(60)->by($request->user()?->id ?: $request->ip());
         });
+
+        /*
+         | Rate limit Trigriska AI.
+         |
+         | Batas per menit + batas harian, dihitung
+         | per IP. Nilai diambil dari
+         | config/trigriska.php.
+         */
+        RateLimiter::for('trigriska', function (Request $request) {
+            return [
+                Limit::perMinute(
+                    (int) config('trigriska.rate_limit_per_minute')
+                )->by($request->ip()),
+
+                Limit::perDay(
+                    (int) config('trigriska.rate_limit_per_day')
+                )->by($request->ip()),
+            ];
+        });
     }
 }

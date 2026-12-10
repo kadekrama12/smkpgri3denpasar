@@ -490,9 +490,9 @@
 
                             <i class="bi bi-building"></i>
 
-                            <h4>
+                            <h3>
                                 Simulasi Hotel
-                            </h4>
+                            </h3>
 
                             <p>
                                 Pembelajaran melalui simulasi
@@ -510,9 +510,9 @@
 
                             <i class="bi bi-person-workspace"></i>
 
-                            <h4>
+                            <h3>
                                 Praktik Pelayanan
-                            </h4>
+                            </h3>
 
                             <p>
                                 Melatih keterampilan pelayanan
@@ -530,9 +530,9 @@
 
                             <i class="bi bi-briefcase"></i>
 
-                            <h4>
+                            <h3>
                                 Pengalaman Industri
-                            </h4>
+                            </h3>
 
                             <p>
                                 Mempersiapkan peserta didik
@@ -550,9 +550,9 @@
 
                             <i class="bi bi-award"></i>
 
-                            <h4>
+                            <h3>
                                 Sikap Profesional
-                            </h4>
+                            </h3>
 
                             <p>
                                 Membentuk disiplin, tanggung
@@ -619,9 +619,9 @@
 
                     <i class="bi bi-person-workspace"></i>
 
-                    <h4>
+                    <h3>
                         Front Office
-                    </h4>
+                    </h3>
 
                     <p>
                         Pelayanan dan operasional kantor depan.
@@ -638,9 +638,9 @@
 
                     <i class="bi bi-house-heart"></i>
 
-                    <h4>
+                    <h3>
                         Housekeeping
-                    </h4>
+                    </h3>
 
                     <p>
                         Pengelolaan kebersihan dan kenyamanan hotel.
@@ -657,9 +657,9 @@
 
                     <i class="bi bi-headset"></i>
 
-                    <h4>
+                    <h3>
                         Guest Service
-                    </h4>
+                    </h3>
 
                     <p>
                         Memberikan pelayanan dan membantu kebutuhan tamu.
@@ -676,9 +676,9 @@
 
                     <i class="bi bi-briefcase"></i>
 
-                    <h4>
+                    <h3>
                         Hospitality
-                    </h4>
+                    </h3>
 
                     <p>
                         Berkarier di berbagai bidang industri hospitality.

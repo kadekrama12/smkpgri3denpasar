@@ -490,9 +490,9 @@
 
                             <i class="bi bi-fire"></i>
 
-                            <h4>
+                            <h3>
                                 Praktik Memasak
-                            </h4>
+                            </h3>
 
                             <p>
                                 Melatih berbagai teknik dasar dan
@@ -511,9 +511,9 @@
 
                             <i class="bi bi-cake2"></i>
 
-                            <h4>
+                            <h3>
                                 Pastry & Bakery
-                            </h4>
+                            </h3>
 
                             <p>
                                 Mengembangkan keterampilan dalam
@@ -532,9 +532,9 @@
 
                             <i class="bi bi-palette"></i>
 
-                            <h4>
+                            <h3>
                                 Food Styling
-                            </h4>
+                            </h3>
 
                             <p>
                                 Mengembangkan kreativitas dalam
@@ -553,9 +553,9 @@
 
                             <i class="bi bi-shop-window"></i>
 
-                            <h4>
+                            <h3>
                                 Kewirausahaan
-                            </h4>
+                            </h3>
 
                             <p>
                                 Mengenal peluang usaha dan pengelolaan
@@ -615,9 +615,9 @@
                         01
                     </div>
 
-                    <h4>
+                    <h3>
                         Kreatif
-                    </h4>
+                    </h3>
 
                     <p>
                         Mengembangkan ide dan kreativitas
@@ -638,9 +638,9 @@
                         02
                     </div>
 
-                    <h4>
+                    <h3>
                         Terampil
-                    </h4>
+                    </h3>
 
                     <p>
                         Menguasai keterampilan pengolahan
@@ -661,9 +661,9 @@
                         03
                     </div>
 
-                    <h4>
+                    <h3>
                         Profesional
-                    </h4>
+                    </h3>
 
                     <p>
                         Membentuk sikap kerja yang disiplin,
@@ -684,9 +684,9 @@
                         04
                     </div>
 
-                    <h4>
+                    <h3>
                         Entrepreneur
-                    </h4>
+                    </h3>
 
                     <p>
                         Mendorong peserta didik mengenal dan
@@ -753,9 +753,9 @@
 
                     <i class="bi bi-fire"></i>
 
-                    <h4>
+                    <h3>
                         Chef / Cook
-                    </h4>
+                    </h3>
 
                     <p>
                         Bekerja dalam pengolahan dan
@@ -776,9 +776,9 @@
 
                     <i class="bi bi-cake2"></i>
 
-                    <h4>
+                    <h3>
                         Pastry Chef
-                    </h4>
+                    </h3>
 
                     <p>
                         Mengembangkan produk pastry,
@@ -799,9 +799,9 @@
 
                     <i class="bi bi-cup-hot"></i>
 
-                    <h4>
+                    <h3>
                         Food & Beverage
-                    </h4>
+                    </h3>
 
                     <p>
                         Berkarier di bidang makanan dan
@@ -822,9 +822,9 @@
 
                     <i class="bi bi-shop"></i>
 
-                    <h4>
+                    <h3>
                         Wirausaha Kuliner
-                    </h4>
+                    </h3>
 
                     <p>
                         Mengembangkan bisnis makanan,

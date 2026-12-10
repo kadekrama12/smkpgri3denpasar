@@ -1,0 +1,156 @@
+/*
+ |--------------------------------------------------------------------------
+ | TEKS KAYA DARI EDITOR QUILL
+ |--------------------------------------------------------------------------
+ |
+ | Isi dari editor Quill (Isi Berita, Profil Singkat)
+ | memakai class untuk perataan teks:
+ |
+ |   <p class="ql-align-justify"> ... </p>
+ |
+ | Class itu HANYA berarti kalau CSS-nya ikut
+ | dimuat. Halaman publik tidak memuat CSS
+ | Quill, jadi "justify" yang dipilih di dashboard
+ | sebelumnya tidak berlaku di website.
+ |
+ | File ini dipakai di halaman publik DAN di
+ | dashboard admin, supaya hasil edit di dashboard
+ | selalu sama dengan yang tampil di website.
+ |
+ */
+
+.ql-align-left {
+    text-align: left;
+}
+
+.ql-align-center {
+    text-align: center;
+}
+
+.ql-align-right {
+    text-align: right;
+}
+
+.ql-align-justify {
+    text-align: justify;
+}
+
+
+/* =====================================================
+   ISI TEKS KAYA (DIPAKAI QUILL)
+   ===================================================== */
+
+.rich-text img {
+    max-width: 100%;
+
+    height: auto;
+
+    border-radius: 12px;
+}
+
+.rich-text ul,
+.rich-text ol {
+    margin-bottom: 18px;
+
+    padding-left: 24px;
+}
+
+.rich-text li {
+    margin-bottom: 6px;
+}
+
+.rich-text blockquote {
+    margin: 0 0 18px;
+
+    padding: 12px 16px;
+
+    border-left: 3px solid var(--color-accent, #f1f300);
+
+    background: #f7f8fb;
+
+    color: #45484f;
+}
+
+.rich-text h2 {
+    margin: 28px 0 12px;
+
+    color: #16181d;
+
+    font-size: 22px;
+
+    font-weight: 800;
+}
+
+.rich-text h3 {
+    margin: 24px 0 10px;
+
+    color: #16181d;
+
+    font-size: 19px;
+
+    font-weight: 700;
+}
+
+.rich-text a {
+    color: var(--color-primary, #2b3190);
+
+    font-weight: 600;
+}
+
+
+/* =====================================================
+   PROFIL SINGKAT (BERANDA)
+   ===================================================== */
+
+.about-description ul,
+.about-description ol {
+    margin-bottom: 12px;
+
+    padding-left: 24px;
+}
+
+.about-description img {
+    max-width: 100%;
+
+    height: auto;
+
+    border-radius: 12px;
+}
+
+.about-description blockquote {
+    margin: 0 0 12px;
+
+    padding: 12px 16px;
+
+    border-left: 3px solid var(--color-accent, #f1f300);
+
+    background: #f7f8fb;
+}
+
+
+/* =====================================================
+   ISI BERITA
+   ===================================================== */
+
+.berita-detail-body ul,
+.berita-detail-body ol {
+    margin-bottom: 22px;
+
+    padding-left: 24px;
+}
+
+.berita-detail-body li {
+    margin-bottom: 8px;
+}
+
+.berita-detail-body blockquote {
+    margin: 0 0 22px;
+
+    padding: 14px 18px;
+
+    border-left: 3px solid var(--color-accent, #f1f300);
+
+    background: #f7f8fb;
+
+    color: #45484f;
+}

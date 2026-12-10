@@ -1,0 +1,407 @@
+/* =====================================================
+   HALAMAN DOKUMEN PDF - JADWAL PELAJARAN & HUMAS
+   =====================================================
+   | Halaman ini hanya berisi file PDF:
+   | tab kategori, daftar file, dan viewer PDF.
+   |
+   | Warna mengikuti tema sekolah: navy (utama)
+   | dan kuning (aksen).
+   |====================================================*/
+
+.dokumen-section {
+    padding: 64px 0 80px;
+
+    background: var(--color-surface-alt);
+}
+
+
+/* ---------- TAB KATEGORI ---------- */
+
+.dokumen-tabs {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    margin-bottom: 34px;
+}
+
+.dokumen-tab {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 10px 18px;
+
+    border: 1px solid var(--color-border);
+
+    border-radius: 50px;
+
+    background: #ffffff;
+
+    color: var(--color-text-soft);
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    text-decoration: none;
+
+    transition: .25s ease;
+}
+
+.dokumen-tab:hover {
+    border-color: var(--color-primary);
+
+    color: var(--color-primary);
+
+    transform: translateY(-2px);
+}
+
+.dokumen-tab.active {
+    background: var(--color-primary);
+
+    border-color: var(--color-primary);
+
+    color: #ffffff;
+
+    box-shadow:
+        0 10px 24px
+        rgba(43, 49, 144, .22);
+}
+
+.dokumen-tab i {
+    font-size: 16px;
+}
+
+.dokumen-tab small {
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    min-width: 22px;
+
+    height: 22px;
+
+    padding: 0 7px;
+
+    border-radius: 50px;
+
+    background: var(--color-primary-soft);
+
+    color: var(--color-primary);
+
+    font-size: 11px;
+
+    font-weight: 800;
+}
+
+.dokumen-tab.active small {
+    background: rgba(255, 255, 255, .22);
+
+    color: #ffffff;
+}
+
+
+/* ---------- DAFTAR FILE ---------- */
+
+.dokumen-file-list {
+    display: grid;
+
+    gap: 12px;
+
+    margin-bottom: 34px;
+}
+
+.dokumen-file-card {
+    display: flex;
+
+    align-items: center;
+
+    gap: 16px;
+
+    padding: 16px 18px;
+
+    border: 1px solid var(--color-border);
+
+    border-radius: 18px;
+
+    background: #ffffff;
+
+    transition: .25s ease;
+}
+
+.dokumen-file-card:hover {
+    border-color: var(--color-primary);
+
+    box-shadow:
+        0 12px 28px
+        rgba(43, 49, 144, .10);
+
+    transform: translateY(-2px);
+}
+
+.dokumen-file-icon {
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 46px;
+
+    height: 46px;
+
+    flex: 0 0 auto;
+
+    border-radius: 14px;
+
+    background: #fee2e2;
+
+    color: #dc2626;
+
+    font-size: 22px;
+}
+
+.dokumen-file-info {
+    flex: 1 1 auto;
+
+    min-width: 0;
+}
+
+.dokumen-file-info strong {
+    display: block;
+
+    color: var(--color-text);
+
+    font-size: 15px;
+
+    font-weight: 700;
+}
+
+.dokumen-file-info small {
+    color: var(--color-muted);
+
+    font-size: 12.5px;
+}
+
+.dokumen-file-dot {
+    margin: 0 6px;
+
+    color: var(--color-border);
+}
+
+.dokumen-file-actions {
+    display: flex;
+
+    flex: 0 0 auto;
+
+    gap: 8px;
+}
+
+.dokumen-file-btn {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 6px;
+
+    padding: 8px 15px;
+
+    border: 1px solid var(--color-border);
+
+    border-radius: 50px;
+
+    background: #ffffff;
+
+    color: var(--color-text-soft);
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    text-decoration: none;
+
+    white-space: nowrap;
+
+    transition: .25s ease;
+}
+
+.dokumen-file-btn:hover {
+    border-color: var(--color-primary);
+
+    color: var(--color-primary);
+}
+
+.dokumen-file-btn.is-primary {
+    background: var(--color-primary);
+
+    border-color: var(--color-primary);
+
+    color: #ffffff;
+}
+
+.dokumen-file-btn.is-primary:hover {
+    background: var(--color-primary-dark);
+
+    color: #ffffff;
+}
+
+
+/* ---------- VIEWER PDF ---------- */
+
+.dokumen-viewer {
+    padding: 26px;
+
+    border: 1px solid var(--color-border);
+
+    border-radius: 24px;
+
+    background: #ffffff;
+
+    box-shadow:
+        0 18px 45px
+        rgba(15, 23, 42, .08);
+}
+
+.dokumen-viewer-head {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    align-items: flex-end;
+
+    justify-content: space-between;
+
+    gap: 16px;
+
+    margin-bottom: 18px;
+}
+
+.dokumen-viewer-title {
+    margin: 6px 0 0;
+
+    color: var(--color-text);
+
+    font-size:
+        clamp(1.15rem, 1.2vw + .8rem, 1.5rem);
+
+    font-weight: 800;
+}
+
+.dokumen-viewer-meta {
+    margin: 6px 0 0;
+
+    color: var(--color-muted);
+
+    font-size: 13px;
+}
+
+.dokumen-viewer-actions {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+}
+
+.dokumen-viewer-frame {
+    overflow: hidden;
+
+    border: 1px solid var(--color-border);
+
+    border-radius: 16px;
+
+    background: var(--color-surface-alt);
+}
+
+.dokumen-viewer-frame iframe {
+    display: block;
+
+    width: 100%;
+
+    height: 80vh;
+
+    min-height: 520px;
+
+    border: 0;
+}
+
+.dokumen-viewer-note {
+    margin: 14px 0 0;
+
+    color: var(--color-muted);
+
+    font-size: 12.5px;
+}
+
+
+/* ---------- MOBILE ---------- */
+
+@media (max-width: 767.98px) {
+
+    .dokumen-section {
+        padding: 48px 0 60px;
+    }
+
+    .dokumen-tabs {
+        gap: 8px;
+
+        margin-bottom: 26px;
+    }
+
+    .dokumen-tab {
+        padding: 9px 14px;
+
+        font-size: 13px;
+    }
+
+    .dokumen-file-card {
+        flex-wrap: wrap;
+
+        gap: 12px;
+
+        padding: 14px;
+    }
+
+    .dokumen-file-actions {
+        width: 100%;
+    }
+
+    .dokumen-file-btn {
+        flex: 1 1 auto;
+
+        justify-content: center;
+    }
+
+    .dokumen-viewer {
+        padding: 18px;
+    }
+
+    /*
+     | Banyak browser HP tidak menampilkan
+     | PDF di dalam <iframe>. Karena itu
+     | bingkai viewer disembunyikan di HP
+     | dan file diakses lewat daftar kartu
+     | di atas (tombol Lihat / Unduh).
+     */
+    .dokumen-viewer-frame {
+        display: none;
+    }
+
+    .dokumen-viewer-actions {
+        width: 100%;
+    }
+
+    .dokumen-viewer-actions .btn {
+        flex: 1 1 auto;
+    }
+
+}

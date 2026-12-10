@@ -1,0 +1,3763 @@
+/* =====================================================
+   POLISH LAYER
+   =====================================================
+   | Peningkatan tampilan halaman depan:
+   | - ritme spasi & tipografi lebih konsisten
+   | - bayangan berlapis, bukan blok hitam
+   | - ornamen garis dan penomoran
+   | - interaksi halus saat hover
+   |
+   | Palet dan font tetap sama seperti
+   | style.css (indigo + Plus Jakarta Sans).
+   ===================================================== */
+
+:root {
+    --pl-shadow-sm:
+        0 2px 8px rgba(15, 23, 42, .04),
+        0 1px 2px rgba(15, 23, 42, .03);
+
+    --pl-shadow:
+        0 10px 30px rgba(15, 23, 42, .06),
+        0 2px 6px rgba(15, 23, 42, .04);
+
+    --pl-shadow-lg:
+        0 24px 60px rgba(15, 23, 42, .10),
+        0 6px 16px rgba(15, 23, 42, .05);
+
+    --pl-gradient:
+        linear-gradient(
+            135deg,
+            #2b3190,
+            #2b3190
+        );
+}
+
+/* =====================================================
+   1. RITME DASAR
+   ===================================================== */
+
+.about-section,
+.program-section,
+.advantages-section,
+.news-section,
+.gallery-section {
+    padding: var(--space-section) 0;
+}
+
+.section-description {
+    max-width: 640px;
+}
+
+.container {
+    max-width: 1200px;
+}
+
+/* =====================================================
+   2. ORNAMEN LABEL
+   ===================================================== */
+
+/*
+ | Garis pendek sebelum label memberi
+ |sense of craft dan meng-guide mata.
+*/
+.section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.section-label::before {
+    content: '';
+
+    width: 28px;
+    height: 2px;
+
+    border-radius: 2px;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--primary),
+            #c9c700
+        );
+}
+
+/* Judul: warna lebih pekat, tracking rapat */
+.section-title {
+    color: #0f172a;
+}
+
+/* =====================================================
+   3. HERO
+   ===================================================== */
+
+/*
+ | Scrim berlapis supaya teks tetap
+ | terbaca apapun gambar yang dipakai.
+*/
+/*
+ | Karena scrim di atas foto sudah
+ | dihapus, teks harus tetap terbaca
+ | di atas foto yang terang.
+ | Text shadow memberi kontras tanpa
+ | menutupi warna foto.
+*/
+
+/* Indikator scroll di bawah hero */
+.hero-scroll {
+    position: absolute;
+
+    left: 50%;
+    bottom: 28px;
+
+    transform: translateX(-50%);
+
+    z-index: 5;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+
+    color: rgba(255, 255, 255, .75);
+
+    font-size: 10px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+
+    text-decoration: none;
+}
+
+.hero-scroll span {
+    width: 1px;
+    height: 34px;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(255, 255, 255, .6),
+            transparent
+        );
+
+    animation: scrollPulse 2.2s
+        ease-in-out infinite;
+}
+
+@keyframes scrollPulse {
+
+    0%,
+    100% {
+        opacity: .4;
+        transform: scaleY(.6);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scaleY(1);
+    }
+
+}
+
+/* =====================================================
+   4. KARTU PROGRAM
+   ===================================================== */
+
+.program-card {
+    border: 1px solid #eef1f6;
+
+    box-shadow: var(--pl-shadow);
+
+    transition:
+        transform .4s cubic-bezier(.2,.8,.2,1),
+        box-shadow .4s ease,
+        border-color .4s ease;
+}
+
+/*
+ | Garis aksen di atas kartu yang
+ | tumbuh saat hover.
+*/
+.program-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.program-card::before {
+    content: '';
+
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 3px;
+
+    background: var(--pl-gradient);
+
+    transform: scaleX(0);
+    transform-origin: left;
+
+    transition: transform .45s ease;
+}
+
+.program-card:hover {
+    transform: translateY(-8px);
+
+    border-color: transparent;
+
+    box-shadow: var(--pl-shadow-lg);
+}
+
+.program-card:hover::before {
+    transform: scaleX(1);
+}
+
+.program-content {
+    padding: 32px;
+}
+
+.program-icon {
+    transition:
+        transform .4s ease,
+        background-color .4s ease;
+}
+
+.program-card:hover .program-icon {
+    transform: scale(1.08) rotate(-5deg);
+
+    background: var(--primary);
+
+    color: #ffffff;
+}
+
+/* =====================================================
+   5. KARTU KEUNGGULAN
+   ===================================================== */
+
+/*
+ | Penomoran otomatis 01, 02, 03
+ | memakai CSS counter, jadi tidak
+ | perlu mengubah HTML.
+*/
+.advantages-section .row {
+    counter-reset: advantage;
+}
+
+.advantage-card {
+    position: relative;
+    overflow: hidden;
+
+    border: 1px solid #eef1f6;
+
+    background: #ffffff;
+
+    box-shadow: var(--pl-shadow-sm);
+
+    counter-increment: advantage;
+
+    transition:
+        transform .4s cubic-bezier(.2,.8,.2,1),
+        box-shadow .4s ease;
+}
+
+.advantage-card::after {
+    content: '0' counter(advantage);
+
+    position: absolute;
+
+    right: 20px;
+    top: 14px;
+
+    font-family:
+        'Plus Jakarta Sans',
+        sans-serif;
+
+    font-size: 44px;
+    font-weight: 800;
+    line-height: 1;
+
+    color: #f1f5f9;
+
+    transition: color .4s ease;
+}
+
+.advantage-card:hover {
+    transform: translateY(-6px);
+
+    box-shadow: var(--pl-shadow);
+}
+
+.advantage-card:hover::after {
+    color: #e4e6f4;
+}
+
+.advantage-icon {
+    transition:
+        transform .4s ease,
+        background-color .4s ease,
+        color .4s ease;
+}
+
+.advantage-card:hover .advantage-icon {
+    transform: translateY(-4px);
+
+    background: var(--pl-gradient);
+
+    color: #ffffff;
+}
+
+/* =====================================================
+   6. BERITA
+   ===================================================== */
+
+.news-card {
+    border: 1px solid #eef1f6;
+
+    box-shadow: var(--pl-shadow-sm);
+
+    transition:
+        transform .4s cubic-bezier(.2,.8,.2,1),
+        box-shadow .4s ease;
+}
+
+.news-card:hover {
+    transform: translateY(-6px);
+
+    box-shadow: var(--pl-shadow);
+}
+
+.news-card img {
+    transition:
+        transform .6s ease,
+        filter .4s ease;
+}
+
+.news-card:hover img {
+    transform: scale(1.05);
+
+    filter: saturate(1.1);
+}
+
+.news-content a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    transition: gap .3s ease;
+}
+
+.news-content a:hover {
+    gap: 12px;
+}
+
+/* =====================================================
+   7. GALERI
+   ===================================================== */
+
+.gallery-grid {
+    gap: 18px;
+}
+
+.gallery-item {
+    border-radius: 16px;
+
+    box-shadow: var(--pl-shadow-sm);
+
+    transition:
+        transform .45s ease,
+        box-shadow .45s ease;
+}
+
+.gallery-item:hover {
+    transform: translateY(-4px);
+
+    box-shadow: var(--pl-shadow);
+}
+
+/* =====================================================
+   8. PARTNERSHIP
+   ===================================================== */
+
+.partnership-item {
+    padding: 18px;
+
+    border-radius: 16px;
+
+    background: #ffffff;
+
+    border: 1px solid #eef1f6;
+
+    filter: grayscale(1)
+        opacity(.6);
+
+    transition:
+        filter .4s ease,
+        transform .4s ease,
+        box-shadow .4s ease;
+}
+
+.partnership-item:hover {
+    filter: none;
+
+    transform: translateY(-3px);
+
+    box-shadow: var(--pl-shadow);
+}
+
+.partnership-item img {
+    filter: none;
+}
+
+/* =====================================================
+   9. SERAGAM
+   ===================================================== */
+
+.uniform-image-wrapper {
+    box-shadow: var(--pl-shadow-lg);
+}
+
+.uniform-day-card {
+    box-shadow: var(--pl-shadow);
+}
+
+.uniform-day-btn {
+    border-color: #e5e9f0;
+
+    transition:
+        transform .3s ease,
+        border-color .3s ease,
+        background-color .3s ease,
+        color .3s ease;
+}
+
+.uniform-day-btn:hover {
+    transform: translateY(-3px);
+
+    border-color: var(--primary);
+
+    color: var(--primary);
+}
+
+.uniform-arrow {
+    box-shadow: var(--pl-shadow);
+}
+
+.uniform-note {
+    border: 1px solid #e4e6f4;
+}
+
+/* =====================================================
+   10. STATISTIK
+   ===================================================== */
+
+.statistics-wrapper {
+    box-shadow: var(--pl-shadow-lg);
+}
+
+.stat-item {
+    border-color: #f1f5f9;
+}
+
+.stat-item i {
+    transition: transform .35s ease;
+}
+
+.stat-item:hover i {
+    transform: translateY(-3px) scale(1.1);
+}
+
+/* =====================================================
+   11. CTA
+   ===================================================== */
+
+.cta-wrapper {
+    position: relative;
+
+    overflow: hidden;
+
+    box-shadow: var(--pl-shadow-lg);
+}
+
+/*
+ | Ornamen lingkaran lembut di
+ | belakang CTA supaya tidak datar.
+*/
+.cta-wrapper::before {
+    content: '';
+
+    position: absolute;
+
+    top: -60%;
+    right: -8%;
+
+    width: 340px;
+    height: 340px;
+
+    border-radius: 50%;
+
+    background:
+        rgba(255, 255, 255, .06);
+}
+
+.cta-wrapper > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* =====================================================
+   12. TOMBOL
+   ===================================================== */
+
+.btn {
+    transition:
+        transform .3s ease,
+        box-shadow .3s ease,
+        background-color .3s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+
+    box-shadow: var(--pl-shadow);
+}
+
+.btn i {
+    transition: transform .3s ease;
+}
+
+.btn:hover i {
+    transform: translateX(3px);
+}
+
+.btn-primary {
+    border: none;
+
+    background: var(--pl-gradient);
+
+    box-shadow:
+        0 10px 26px rgba(79, 70, 229, .28);
+}
+
+.btn-primary:hover {
+    background: #2b3190;
+
+    box-shadow:
+        0 14px 34px rgba(79, 70, 229, .36);
+}
+
+/* =====================================================
+   13. PEMISAH ANTAR SEKSI
+   ===================================================== */
+
+/*
+ | Garis tipis di atas setiap section
+ | memberi ritme dan pemisahan jelas.
+*/
+.program-section,
+.advantages-section,
+.news-section,
+.gallery-section {
+    position: relative;
+}
+
+.program-section::before,
+.advantages-section::before,
+.news-section::before,
+.gallery-section::before {
+    content: '';
+
+    position: absolute;
+    top: 0;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: min(90%, 1080px);
+    height: 1px;
+
+    background: #eef1f6;
+}
+
+/* =====================================================
+   14. ANIMASI MASUK
+   ===================================================== */
+
+.reveal {
+    opacity: 0;
+
+    transform: translateY(24px);
+
+    transition:
+        opacity .7s cubic-bezier(.2,.8,.2,1),
+        transform .7s cubic-bezier(.2,.8,.2,1);
+}
+
+.reveal.is-visible {
+    opacity: 1;
+
+    transform: translateY(0);
+}
+
+/* Hormati preferensi reduced motion */
+@media (prefers-reduced-motion: reduce) {
+
+    .reveal {
+        opacity: 1;
+
+        transform: none;
+
+        transition: none;
+    }
+
+    .hero-scroll span {
+        animation: none;
+    }
+
+}
+
+/* =====================================================
+   14b. KONDISI KOSONG
+   ===================================================== */
+
+/*
+ | Saat data kosong, area kosong tanpa
+ | treatment terlihat rusak. Beri
+ | bingkai putus-putus supaya
+ | terlihat memang "menunggu isi".
+*/
+.empty-state {
+    padding: 56px 24px;
+
+    border: 2px dashed #e2e8f0;
+
+    border-radius: 18px;
+
+    background:
+        linear-gradient(
+            180deg,
+            #fafbfd,
+            #ffffff
+        );
+
+    text-align: center;
+}
+
+.empty-state i {
+    display: block;
+
+    margin-bottom: 14px;
+
+    color: #cbd5e1;
+
+    font-size: 42px;
+
+    line-height: 1;
+}
+
+.empty-state h2,
+.empty-state h4,
+.empty-state h5 {
+    margin-bottom: 6px;
+
+    color: #334155;
+
+    font-size: 19px;
+
+    font-weight: 700;
+}
+
+.empty-state p {
+    margin: 0;
+
+    color: #94a3b8;
+
+    font-size: 14px;
+}
+
+.empty-state .btn {
+    margin-top: 18px;
+}
+
+/* =====================================================
+   15. NAVBAR
+   ===================================================== */
+
+.navbar {
+    border-bottom: 1px solid transparent;
+
+    transition:
+        box-shadow .3s ease,
+        background-color .3s ease;
+}
+
+.navbar.scrolled {
+    border-bottom-color: #eef1f6;
+}
+
+.navbar-brand {
+    transition: opacity .25s ease;
+}
+
+.navbar-brand:hover {
+    opacity: .75;
+}
+
+/* =====================================================
+   16. FOOTER
+   ===================================================== */
+
+.footer h6 {
+    position: relative;
+
+    padding-bottom: 10px;
+}
+
+.footer h6::after {
+    content: '';
+
+    position: absolute;
+    bottom: 0;
+    left: 0;
+
+    width: 22px;
+    height: 2px;
+
+    border-radius: 2px;
+
+    background: var(--primary);
+}
+
+.footer a {
+    transition:
+        color .25s ease,
+        transform .25s ease;
+}
+
+.footer a:hover {
+    transform: translateX(3px);
+}
+
+/* =====================================================
+   20. DROPDOWN "TENTANG" DI NAVBAR COLLAPSED
+   =====================================================
+   | Saat navbar collapsed, submenu harus
+   | ikut mengalir di bawah toggle,
+   | bukan melayang (absolute).
+   |
+   | tanpa ini, submenu tidak terlihat.
+   ===================================================== */
+
+@media (max-width: 1279.98px) {
+
+    /* 1. Item dropdown jadi blok penuh */
+    .navbar-nav .nav-item.dropdown {
+        width: 100%;
+
+        display: block;
+    }
+
+    /* 2. Toggle jadi tombol selebar menu */
+    .navbar-nav .nav-item.dropdown > .dropdown-toggle {
+        width: 100%;
+
+        min-height: 50px;
+
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        gap: 12px;
+
+        padding: 13px 15px;
+
+        margin-bottom: 4px;
+
+        border-radius: 12px;
+
+        font-family:
+            'Inter',
+            sans-serif;
+
+        font-size: 14px;
+
+        font-weight: 600;
+
+        letter-spacing: .01em;
+
+        text-transform: none;
+
+        color: #374151 !important;
+    }
+
+    /* Panah ikut berputar saat terbuka */
+    .navbar-nav .nav-item.dropdown > .dropdown-toggle::after {
+        margin-left: auto;
+
+        transition: transform .25s ease;
+    }
+
+    .navbar-nav .nav-item.dropdown.show
+        > .dropdown-toggle::after {
+        transform: rotate(180deg);
+    }
+
+    /*
+     | 3. Submenu mengalir di bawah toggle.
+     | position: static wajib, tanpa ini
+     | submenu melayang dan tertutup navbar.
+    */
+    .navbar-nav .dropdown-menu.tentang-menu {
+        position: static !important;
+
+        float: none !important;
+
+        top: auto !important;
+        left: auto !important;
+
+        transform: none !important;
+
+        /* Batasi lebar agar tidak keluar
+           dari batas container */
+        width: 100% !important;
+
+        max-width: 100%;
+
+        margin: 0 0 8px !important;
+
+        padding: 0 6px;
+
+        overflow: hidden;
+
+        border: 0 solid #e5e7eb;
+
+        border-radius: 12px;
+
+        background: #f8fafc;
+
+        box-shadow: none;
+
+        opacity: 1;
+
+        transition:
+            max-height .35s ease,
+            padding .35s ease,
+            margin .35s ease,
+            border-width .35s ease;
+    }
+
+    /* Keadaan tertutup: tinggi 0, sembunyi */
+    .navbar-nav .dropdown-menu.tentang-menu:not(.show) {
+        max-height: 0;
+
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+
+        margin-bottom: 0 !important;
+
+        border-width: 0;
+    }
+
+    /* Keadaan terbuka */
+    .navbar-nav .dropdown-menu.tentang-menu.show {
+        max-height: 620px;
+
+        margin: 0 0 10px !important;
+
+        padding: 6px;
+
+        border-width: 1px;
+    }
+
+    /* 4. Isi submenu */
+    .navbar-nav .dropdown-menu.tentang-menu .dropdown-item {
+        white-space: normal;
+    }
+
+    .tentang-item {
+        display: flex !important;
+
+        align-items: center;
+
+        gap: 12px;
+
+        min-height: 56px;
+
+        padding: 10px !important;
+
+        margin: 2px 0;
+
+        border-radius: 10px !important;
+    }
+
+    .tentang-icon {
+        width: 38px;
+        height: 38px;
+        min-width: 38px;
+
+        font-size: 15px;
+    }
+
+    .tentang-text strong {
+        font-size: 13px;
+    }
+
+    .tentang-text small {
+        font-size: 10px;
+    }
+
+    /* 5. Item menu lain ikut rapi */
+    .navbar-nav-main .nav-item {
+        margin: 0 0 2px;
+    }
+
+    .navbar-nav-main .nav-link {
+        padding: 12px 15px !important;
+
+        border-radius: 12px;
+
+        font-size: 14px;
+
+        letter-spacing: .01em;
+
+        text-transform: none;
+    }
+
+    .navbar-nav-main .nav-item-cta {
+        margin: 12px 0 0;
+    }
+
+    .navbar-nav-main .nav-item-cta .btn {
+        width: 100%;
+
+        padding: 13px 20px !important;
+    }
+
+    /* 6. Muat ulang carousel di dalam
+          navbar (LibraryDB/French) */
+
+    .navbar-nav .nav-cta-carousel {
+        justify-content: center;
+    }
+
+    /* 7. Teks carousel tombol tidak
+          terpotong saat collapsed */
+    .nav-cta-text {
+        height: auto;
+    }
+
+    .nav-cta-slide {
+        position: static;
+
+        width: auto;
+
+        opacity: 1;
+
+        transform: none;
+
+        transition: none;
+    }
+
+    .nav-cta-slide:not(.is-active) {
+        display: none;
+    }
+
+}
+
+.major-hero {
+    position: relative;
+}
+
+.competency-card,
+.facility-card,
+.career-card,
+.identity-card,
+.mission-card,
+.vision-card,
+.timeline-item,
+.alumni-card,
+.berita-detail-body blockquote {
+    transition:
+        transform .4s cubic-bezier(.2,.8,.2,1),
+        box-shadow .4s ease;
+}
+
+.competency-card,
+.facility-card,
+.career-card,
+.identity-card,
+.mission-card {
+    border: 1px solid #eef1f6;
+
+    box-shadow: var(--pl-shadow-sm);
+}
+
+.competency-card:hover,
+.facility-card:hover,
+.career-card:hover,
+.identity-card:hover,
+.mission-card:hover {
+    transform: translateY(-6px);
+
+    box-shadow: var(--pl-shadow);
+}
+
+.competency-icon {
+    transition:
+        transform .4s ease,
+        background-color .4s ease,
+        color .4s ease;
+}
+
+.competency-card:hover .competency-icon {
+    transform: scale(1.08) rotate(-5deg);
+
+    background: var(--pl-gradient);
+
+    color: #ffffff;
+}
+
+.timeline-dot {
+    box-shadow: 0 0 0 6px rgba(79, 70, 229, .10);
+}
+
+.major-check-list > div {
+    transition: transform .3s ease;
+}
+
+.major-check-list > div:hover {
+    transform: translateX(4px);
+}
+
+.berita-detail-body img {
+    box-shadow: var(--pl-shadow);
+}
+
+/* =====================================================
+   19. RESPONSIF
+   ===================================================== */
+
+/*
+ | Batas collapse navbar disetel 1280px.
+ | navbar-expand-xl mulai membuka pada
+ | 1200px, jadi rentang 1200-1279px
+ | dipaksa tetap collapsed di sini.
+ */
+@media (min-width: 1200px) and (max-width: 1279.98px) {
+
+    .navbar-expand-xl .navbar-collapse {
+        display: none !important;
+    }
+
+    .navbar-expand-xl .navbar-collapse.show {
+        display: block !important;
+    }
+
+    .navbar-expand-xl .navbar-toggler {
+        display: block !important;
+    }
+
+}
+
+@media (max-width: 1279.98px) {
+
+    .about-section,
+    .program-section,
+    .advantages-section,
+    .news-section,
+    .gallery-section {
+        padding: var(--space-section) 0;
+    }
+
+    .hero-scroll {
+        display: none;
+    }
+
+    .advantage-card::after {
+        font-size: 34px;
+    }
+
+    .program-content {
+        padding: 24px;
+    }
+
+}
+
+/* =====================================================
+   21. ANIMASI SCROLL DUA ARAH
+   =====================================================
+   | Elemen muncul dengan arah berbeda
+   | sesuai arah scroll:
+   | - scroll ke bawah -> masuk dari bawah
+   | - scroll ke atas  -> masuk dari atas
+   |
+   | Class .is-up dipasang JS saat arah
+   | scroll sedang ke atas.
+   ===================================================== */
+
+.reveal {
+    opacity: 0;
+
+    transform: translateY(38px);
+
+    transition:
+        opacity .8s cubic-bezier(.2,.8,.2,1),
+        transform .8s cubic-bezier(.2,.8,.2,1);
+
+    will-change: opacity, transform;
+}
+
+.reveal.is-up {
+    transform: translateY(-38px);
+}
+
+.reveal.from-left {
+    transform: translateX(-46px);
+}
+
+.reveal.from-right {
+    transform: translateX(46px);
+}
+
+.reveal.is-visible {
+    opacity: 1;
+
+    transform: translateY(0) translateX(0);
+}
+
+.reveal-child {
+    opacity: 0;
+
+    transform: translateY(20px);
+
+    transition:
+        opacity .7s ease,
+        transform .7s ease;
+}
+
+.reveal-child.is-visible {
+    opacity: 1;
+
+    transform: translateY(0);
+}
+
+/* =====================================================
+   22. PROGRESS BAR SCROLL
+   ===================================================== */
+
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 3px;
+
+    z-index: 2000;
+
+    pointer-events: none;
+}
+
+.scroll-progress-bar {
+    width: 0;
+
+    height: 100%;
+
+    background: var(--pl-gradient);
+
+    transition: width .1s linear;
+}
+
+/* =====================================================
+   23. TOMBOL KEMBALI KE ATAS
+   =====================================================
+   | Tombol "kembali ke atas" DIHAPUS. Diganti
+   | tombol WhatsApp (kanan bawah) dan Trigriska
+   | AI (kiri bawah) - lihat
+   | public/css/trigriska.css.
+   |==================================================== */
+
+
+/* =====================================================
+   PARTNERSHIP SLIDER
+   =====================================================
+   | Track dibuat bisa di-scroll supaya
+   | tombol panah punya efek. Sebelumnya
+   | overflow visible sehingga tidak ada
+   | yang bisa digeser.
+   |
+   | Efek grayscale dihapus karena membuat
+   | logo mitra terlihat pudar seperti
+   | tidak termuat.
+   ===================================================== */
+
+.partnership-track {
+    display: flex;
+    gap: 18px;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    scroll-behavior: smooth;
+
+    padding: 6px 4px 18px;
+
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.partnership-track::-webkit-scrollbar {
+    display: none;
+}
+
+.partnership-item {
+    flex: 0 0 auto;
+
+    width: 180px;
+    height: 120px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 18px;
+
+    border-radius: 16px;
+
+    background: #ffffff;
+
+    border: 1px solid #eef1f6;
+
+    transition:
+        transform .35s ease,
+        box-shadow .35s ease;
+}
+
+.partnership-item:hover {
+    transform: translateY(-4px);
+
+    box-shadow: var(--pl-shadow);
+}
+
+.partnership-item a,
+.partnership-item img {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 100%;
+}
+
+.partnership-item img {
+    max-width: 100%;
+    max-height: 100%;
+
+    object-fit: contain;
+}
+
+.partnership-button {
+    position: absolute;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    width: 46px;
+    height: 46px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 50%;
+
+    background: var(--primary);
+
+    color: #ffffff;
+
+    font-size: 18px;
+
+    z-index: 5;
+
+    cursor: pointer;
+
+    box-shadow: var(--pl-shadow);
+
+    transition:
+        background-color .25s ease,
+        opacity .25s ease;
+}
+
+.partnership-button:hover {
+    background: #2b3190;
+}
+
+.partnership-prev {
+    left: -14px;
+}
+
+.partnership-next {
+    right: -14px;
+}
+
+.partnership-button.is-disabled {
+    opacity: 0;
+
+    visibility: hidden;
+
+    pointer-events: none;
+}
+
+@media (max-width: 991.98px) {
+
+    .partnership-item {
+        width: 150px;
+        height: 104px;
+    }
+
+    .partnership-button {
+        width: 40px;
+        height: 40px;
+
+        font-size: 15px;
+    }
+
+    .partnership-prev {
+        left: -6px;
+    }
+
+    .partnership-next {
+        right: -6px;
+    }
+}
+
+/*
+ | Aturan hero (gambar, overlay, tombol,
+ | indikator, tipografi) sekarang berada
+ | di public/css/hero.css.
+ */
+
+/* =====================================================
+   24e. VIDEO PROFIL DI BERANDA
+   =====================================================
+   | Kolom kiri section "Profil Singkat"
+   | menampilkan video YouTube, bukan ikon,
+   | bila link YouTube sudah diisi di
+   | Dashboard -> Beranda -> Profil Singkat.
+   ===================================================== */
+
+.about-video-wrapper {
+    position: relative;
+
+    border-radius: 16px;
+
+    overflow: hidden;
+}
+
+.about-video-wrapper iframe {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    border: 0;
+}
+
+/*
+ | Section "Profil Singkat":
+ | di mobile dan tablet, teks
+ | profil tampil lebih dulu lalu
+ | video di bawahnya.
+*/
+@media (max-width: 991.98px) {
+
+    .about-section .about-video-wrapper {
+        margin-top: 26px;
+    }
+}
+
+/* Paragraf hasil editor Quill */
+.about-description p {
+    margin-bottom: 12px;
+}
+
+.about-description p:last-child {
+    margin-bottom: 0;
+}
+
+/* =====================================================
+   24j. PAGINASI BERITA
+   =====================================================
+   | Bootstrap bawaan sudah cukup,
+   | jadi diberi warna dan bentuk
+   | agar senada dengan bagian lain.
+   ===================================================== */
+
+.berita-pagination {
+    margin-top: 40px;
+}
+
+/*
+ | Laravel memakai class Tailwind
+ | secara bawaan, bukan Bootstrap.
+ | Jadi yang ditata adalah elemen
+ | <a> dan <span> di dalamnya,
+ | bukan .page-link.
+*/
+.berita-pagination nav > div {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 6px;
+
+    width: 100%;
+}
+
+/* Tombol panah "<<" dan ">>" disembunyikan
+   supaya tidak makan tempat. */
+.berita-pagination nav > div:first-child {
+    display: none !important;
+}
+
+.berita-pagination nav a,
+.berita-pagination nav span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 40px;
+    height: 40px;
+
+    padding: 0 12px;
+
+    border: 1px solid var(--border) !important;
+
+    border-radius: 10px !important;
+
+    background: #ffffff !important;
+
+    box-shadow: none !important;
+
+    color: var(--text) !important;
+
+    font-family: 'Jost', sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 400 !important;
+    line-height: 1 !important;
+    letter-spacing: normal !important;
+    text-decoration: none !important;
+
+    transition:
+        background-color .2s ease,
+        color .2s ease,
+        border-color .2s ease;
+}
+
+/* Tombol disabled */
+.berita-pagination nav span[aria-disabled="true"] {
+    background: #fbfbfc !important;
+
+    color: #cbd5e1 !important;
+
+    cursor: not-allowed;
+}
+
+/* Tombol aktif */
+.berita-pagination nav span[aria-current="page"] {
+    background: var(--primary) !important;
+    border-color: var(--primary) !important;
+
+    color: #ffffff !important;
+
+    font-weight: 500 !important;
+}
+
+/* Tanda ... (elipsis) */
+.berita-pagination nav span[aria-disabled="true"]:not(:first-child) {
+    background: transparent !important;
+    border-color: transparent !important;
+}
+
+/* Label jumlah hasil */
+.berita-pagination nav div[role="status"] {
+    color: var(--muted) !important;
+
+    font-size: 14px !important;
+}
+
+.berita-pagination nav div[role="status"] span {
+    background: transparent !important;
+
+    border: none !important;
+
+    color: var(--navy) !important;
+
+    font-weight: 500 !important;
+
+    min-width: auto;
+    height: auto;
+
+    padding: 0 2px !important;
+}
+
+/* =====================================================
+   24q. KESISWAAN
+   =====================================================
+   | Gaya untuk halaman kegiatan kesiswaan
+   | di website depan.
+   ===================================================== */
+
+.kesiswaan-hero {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    padding-top: var(--nav-h);
+    padding-bottom: 70px;
+
+    min-height: 420px;
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--navy, #123a5e),
+            #171a45
+        );
+
+    color: #ffffff;
+}
+
+.kesiswaan-hero-overlay {
+    position: absolute;
+    inset: 0;
+
+    background:
+        radial-gradient(
+            circle at 82% 22%,
+            rgba(255, 255, 255, .12),
+            transparent 45%
+        );
+
+    pointer-events: none;
+}
+
+.kesiswaan-hero .container {
+    position: relative;
+
+    z-index: 2;
+}
+
+.kesiswaan-hero-icon {
+    width: 64px;
+    height: 64px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 18px;
+
+    border-radius: 20px;
+
+    background: rgba(255, 255, 255, .12);
+
+    border: 1px solid rgba(255, 255, 255, .18);
+
+    font-size: 28px;
+
+    color: var(--color-accent, #f1f300);
+}
+
+.kesiswaan-hero .section-label {
+    color: var(--color-accent, #f1f300);
+}
+
+.kesiswaan-hero h1 {
+    margin: 12px 0 16px;
+
+    font-family: 'Plus Jakarta Sans', sans-serif;
+
+    font-size: clamp(32px, 5.5vw, 50px);
+
+    font-weight: 800;
+
+    line-height: 1.12;
+
+    color: #ffffff;
+}
+
+.kesiswaan-hero p {
+    max-width: 640px;
+
+    margin: 0;
+
+    font-size: 16px;
+
+    line-height: 1.8;
+
+    color: rgba(255, 255, 255, .82);
+}
+
+.kesiswaan-section {
+    padding: var(--space-section) 0;
+
+    /* Latar lembut supaya kartu putih
+       terlihat lebih menonjol */
+    background: #f8fafc;
+}
+
+.kesiswaan-card {
+    height: 100%;
+
+    overflow: hidden;
+
+    background: #ffffff;
+
+    border: 1px solid var(--border);
+
+    border-radius: 18px;
+
+    box-shadow: var(--pl-shadow-sm);
+
+    transition:
+        transform .4s cubic-bezier(.2,.8,.2,1),
+        box-shadow .4s ease;
+}
+
+.kesiswaan-card:hover {
+    transform: translateY(-6px);
+
+    box-shadow: var(--pl-shadow-lg);
+}
+
+.kesiswaan-foto {
+    position: relative;
+
+    overflow: hidden;
+
+    aspect-ratio: 4 / 3;
+
+    background: #eef1f6;
+}
+
+.kesiswaan-foto img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    display: block;
+
+    transition: transform .6s ease;
+}
+
+.kesiswaan-card:hover .kesiswaan-foto img {
+    transform: scale(1.06);
+}
+
+/* Tag kategori di atas foto */
+.kesiswaan-kategori-tag {
+    position: absolute;
+    left: 14px;
+    top: 14px;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    padding: 6px 12px;
+
+    border-radius: 50px;
+
+    background: rgba(255, 255, 255, .92);
+
+    backdrop-filter: blur(6px);
+
+    font-size: 11px;
+    font-weight: 600;
+
+    color: var(--navy, #123a5e);
+
+    box-shadow: 0 4px 14px rgba(15, 23, 42, .16);
+}
+
+.kesiswaan-isi {
+    padding: 22px;
+}
+
+.kesiswaan-isi h3 {
+    margin-bottom: 8px;
+
+    font-size: 19px;
+
+    font-weight: 600;
+
+    color: var(--navy, #0f172a);
+}
+
+.kesiswaan-isi p {
+    margin: 0;
+
+    font-size: 14px;
+
+    line-height: 1.75;
+
+    color: var(--muted);
+}
+
+@media (max-width: 767.98px) {
+
+    .kesiswaan-hero {
+        padding-top: var(--nav-h);
+        padding-bottom: 48px;
+
+        min-height: 340px;
+    }
+
+    .kesiswaan-hero-icon {
+        width: 54px;
+        height: 54px;
+
+        font-size: 23px;
+    }
+
+    .kesiswaan-section {
+        padding: var(--space-section) 0;
+    }
+}
+
+/* =====================================================
+   24p. HERO HALAMAN STATIS
+   =====================================================
+   | Class .about-page-hero dipakai oleh
+   | halaman Fasilitas, Sejarah, dan Visi
+   | & Misi, tetapi sebelumnya tidak punya
+   | definisi CSS sama sekali.
+   |
+   | Akibatnya di mobile:
+   | - hero hanya setinggi teksnya
+   |   (sekitar 120px) sehingga tertutup
+   |   navbar yang mulai di 107px
+   | - judul terpotong dan menyisakan
+   |   teks yang menggantung di atas
+   |
+   | Di sini hero diberi gaya lengkap.
+   ===================================================== */
+
+.about-page-hero {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    /* Ruang untuk navbar fixed */
+    padding-top: var(--nav-h);
+    padding-bottom: 70px;
+
+    min-height: 420px;
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--navy, #123a5e),
+            #171a45
+        );
+
+    color: #ffffff;
+}
+
+.about-page-hero-overlay {
+    position: absolute;
+    inset: 0;
+
+    background:
+        radial-gradient(
+            circle at 80% 20%,
+            rgba(255, 255, 255, .10),
+            transparent 45%
+        );
+
+    pointer-events: none;
+}
+
+.about-page-hero .container {
+    position: relative;
+
+    z-index: 2;
+}
+
+.about-page-hero .section-label {
+    color: var(--color-accent, #f1f300);
+}
+
+.about-page-hero h1 {
+    margin: 14px 0 16px;
+
+    font-family:
+        'Plus Jakarta Sans',
+        sans-serif;
+
+    font-size: clamp(34px, 6vw, 54px);
+
+    font-weight: 800;
+
+    line-height: 1.1;
+
+    color: #ffffff;
+}
+
+.about-page-hero h1 span {
+    display: block;
+
+    color: var(--color-accent, #f1f300);
+}
+
+.about-page-hero p {
+    max-width: 640px;
+
+    margin: 0;
+
+    font-size: 16px;
+
+    line-height: 1.8;
+
+    color: rgba(255, 255, 255, .82);
+}
+
+@media (max-width: 767.98px) {
+
+    .about-page-hero {
+        padding-top: var(--nav-h);
+        padding-bottom: 48px;
+
+        min-height: 340px;
+    }
+
+    .about-page-hero p {
+        font-size: 14px;
+
+        line-height: 1.7;
+    }
+}
+
+/* =====================================================
+   24n. HALAMAN FASILITAS
+   ===================================================== */
+
+.fasilitas-section {
+    padding: var(--space-section) 0;
+
+    background: var(--cream);
+}
+
+.fasilitas-card {
+    height: 100%;
+
+    overflow: hidden;
+
+    background: #ffffff;
+
+    border: 1px solid var(--border);
+
+    border-radius: 18px;
+
+    box-shadow: var(--pl-shadow-sm);
+
+    transition:
+        transform .4s cubic-bezier(.2,.8,.2,1),
+        box-shadow .4s ease;
+}
+
+.fasilitas-card:hover {
+    transform: translateY(-6px);
+
+    box-shadow: var(--pl-shadow-lg);
+}
+
+.fasilitas-foto {
+    position: relative;
+
+    overflow: hidden;
+
+    aspect-ratio: 4 / 3;
+
+    background: #eef1f6;
+}
+
+.fasilitas-foto img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    display: block;
+
+    transition: transform .6s ease;
+}
+
+.fasilitas-card:hover .fasilitas-foto img {
+    transform: scale(1.06);
+}
+
+.fasilitas-isi {
+    padding: 22px;
+
+    text-align: center;
+}
+
+.fasilitas-isi h3 {
+    margin-bottom: 8px;
+
+    font-size: 19px;
+
+    font-weight: 600;
+
+    color: var(--navy, #0f172a);
+}
+
+.fasilitas-isi p {
+    margin: 0;
+
+    font-size: 14px;
+
+    line-height: 1.75;
+
+    color: var(--muted);
+}
+
+@media (max-width: 767.98px) {
+
+    .fasilitas-section {
+        padding: var(--space-section) 0;
+    }
+}
+
+/* =====================================================
+   24o. PAGINASI FASILITAS
+   =====================================================
+   | Fasilitas memakai gaya yang sama
+   | dengan halaman berita dan alumni.
+   |
+   | Aturan ditulis ulang di sini agar
+   | tidak perlu mengubah selector
+   | yang sudah dipakai kedua halaman
+   | tersebut.
+   ===================================================== */
+
+.fasilitas-pagination {
+    margin-top: 40px;
+}
+
+.fasilitas-pagination nav {
+    display: flex;
+    justify-content: center;
+}
+
+.fasilitas-pagination nav a,
+.fasilitas-pagination nav span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 40px;
+    height: 40px;
+
+    padding: 0 12px;
+
+    border: 1px solid var(--border) !important;
+
+    border-radius: 10px !important;
+
+    background: #ffffff !important;
+
+    box-shadow: none !important;
+
+    color: var(--text) !important;
+
+    font-family: 'Jost', sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 400 !important;
+    line-height: 1 !important;
+    letter-spacing: normal !important;
+    text-decoration: none !important;
+
+    transition:
+        background-color .2s ease,
+        color .2s ease,
+        border-color .2s ease;
+}
+
+.fasilitas-pagination nav a:hover {
+    background: var(--cream) !important;
+
+    border-color: var(--primary) !important;
+
+    color: var(--primary) !important;
+}
+
+.fasilitas-pagination nav span[aria-disabled="true"] {
+    background: #fbfbfc !important;
+
+    color: #cbd5e1 !important;
+
+    cursor: not-allowed;
+}
+
+.fasilitas-pagination nav span[aria-current="page"] {
+    background: var(--primary) !important;
+    border-color: var(--primary) !important;
+
+    color: #ffffff !important;
+
+    font-weight: 500 !important;
+}
+
+.fasilitas-pagination nav span[aria-disabled="true"]:not(:first-child) {
+    background: transparent !important;
+    border-color: transparent !important;
+}
+
+.fasilitas-pagination nav div[role="status"] {
+    color: var(--muted) !important;
+
+    font-size: 14px !important;
+}
+
+.fasilitas-pagination nav div[role="status"] span {
+    background: transparent !important;
+
+    border: none !important;
+
+    color: var(--navy) !important;
+
+    font-weight: 500 !important;
+
+    min-width: auto;
+    height: auto;
+
+    padding: 0 2px !important;
+}
+
+.fasilitas-pagination nav > div:first-child {
+    display: none !important;
+}
+
+@media (max-width: 575.98px) {
+
+    .fasilitas-pagination {
+        margin-top: 30px;
+    }
+
+    .fasilitas-pagination nav a,
+    .fasilitas-pagination nav span {
+        min-width: 36px;
+        height: 36px;
+
+        padding: 0 9px;
+
+        font-size: 13px !important;
+    }
+
+}
+
+/* =====================================================
+   24m. MARQUEE PARTNERSHIP
+   =====================================================
+   | Logo mitra berjalan otomatis dari
+   | kanan ke kiri tanpa berhenti.
+   |
+   | Cara kerjanya:
+   | 1. Isi logo digandakan 2x di blade.
+   | 2. Track digeser dari 0 ke -50%.
+   |    Karena isinya 2 salinan, saat
+   |    yang pertama sampai di ujung,
+   |    salinan kedua sudah menggantikan
+   |    posisinya.
+   | 3. Animasi berulang (infinite), jadi
+   |    tidak terlihat melompat.
+   ===================================================== */
+
+.partnership-marquee {
+    position: relative;
+
+    width: 100%;
+
+    overflow: hidden;
+
+    /* Tepi diberi pudar supaya logo
+       muncul dan hilang dengan halus */
+    -webkit-mask-image:
+        linear-gradient(
+            to right,
+            transparent,
+            #000 12%,
+            #000 88%,
+            transparent
+        );
+
+    mask-image:
+        linear-gradient(
+            to right,
+            transparent,
+            #000 12%,
+            #000 88%,
+            transparent
+        );
+}
+
+.partnership-marquee .partnership-track {
+    display: flex;
+    align-items: center;
+
+    gap: 20px;
+
+    width: max-content;
+
+    animation: marqueeGeser 32s linear infinite;
+}
+
+@keyframes marqueeGeser {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+/* Berhenti sementara saat kursor di atas */
+.partnership-marquee:hover .partnership-track {
+    animation-play-state: paused;
+}
+
+.partnership-marquee .partnership-item {
+    flex: 0 0 auto;
+
+    width: 170px;
+    height: 108px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 16px;
+
+    border-radius: 16px;
+
+    background: #ffffff;
+
+    border: 1px solid #eef1f6;
+
+    box-shadow: var(--pl-shadow-sm);
+
+    filter: grayscale(1) opacity(.65);
+
+    transition:
+        filter .35s ease,
+        transform .35s ease;
+}
+
+.partnership-marquee .partnership-item:hover {
+    filter: none;
+
+    transform: translateY(-4px);
+
+    box-shadow: var(--pl-shadow);
+}
+
+.partnership-marquee .partnership-item img {
+    max-width: 100%;
+
+    max-height: 100%;
+
+    object-fit: contain;
+}
+
+/* Hormati preferensi pengurangan animasi */
+@media (prefers-reduced-motion: reduce) {
+
+    .partnership-marquee .partnership-track {
+        animation: none;
+
+        flex-wrap: wrap;
+
+        width: 100%;
+
+        justify-content: center;
+    }
+}
+
+@media (max-width: 767.98px) {
+
+    .partnership-marquee .partnership-item {
+        width: 140px;
+        height: 92px;
+
+        padding: 12px;
+    }
+
+    .partnership-marquee .partnership-track {
+        animation-duration: 22s;
+    }
+}
+
+/* =====================================================
+   24l. FOTO SERAGAM TIDAK TERPOTONG
+   =====================================================
+   | Frame tidak lagi dikunci di
+   | tinggi 560px. Tinggi frame kini
+   | mengikuti rasio foto lewat
+   | aspect-ratio, sehingga foto tampil
+   | utuh tanpa bars abu-abu.
+   |
+   | Rasio diambil JavaScript dari
+   | foto pertama. Nilai awal 16/9
+   | dipakai selagi foto belum dimuat.
+   |
+   | Semua foto memakai satu tinggi
+   | sama supaya slider tidak melompat
+   | saat berganti slide.
+   ===================================================== */
+
+.uniform-image-wrapper {
+    /* Ganti tinggi tetap jadi rasio */
+    height: auto;
+
+    /* Nilai awal, nanti diganti JS
+       dengan rasio foto asli */
+    aspect-ratio: 2 / 3;
+
+    background:
+        linear-gradient(
+            135deg,
+            #f1f5f9,
+            #e2e8f0
+        );
+}
+
+/*
+ | object-fit: cover dipakai lagi
+ | karena tinggi frame sudah mengikuti
+ | rasio foto, jadi tidak ada bagian
+ | foto yang terpotong.
+ */
+.uniform-image {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition:
+        opacity .3s ease,
+        transform .5s ease;
+}
+
+.uniform-image:hover {
+    transform: scale(1.02);
+}
+
+@media (max-width: 767.98px) {
+
+    .uniform-image-wrapper {
+        aspect-ratio: 3 / 4;
+    }
+}
+
+/* =====================================================
+   24k. PAGINASI ALUMNI
+   =====================================================
+   | Gaya sama dengan pagination berita
+   | supaya konsisten di semua halaman.
+   |
+   | Selector digabung agar gaya tidak
+   | ditulis dua kali.
+   ===================================================== */
+
+.berita-pagination,
+.alumni-pagination,
+.kesiswaan-pagination {
+    margin-top: 40px;
+}
+
+.berita-pagination nav,
+.alumni-pagination nav,
+.kesiswaan-pagination nav {
+    display: flex;
+    justify-content: center;
+}
+
+.berita-pagination nav a,
+.berita-pagination nav span,
+.alumni-pagination nav a,
+.alumni-pagination nav span,
+.kesiswaan-pagination nav a,
+.kesiswaan-pagination nav span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 40px;
+    height: 40px;
+
+    padding: 0 12px;
+
+    border: 1px solid var(--border) !important;
+
+    border-radius: 10px !important;
+
+    background: #ffffff !important;
+
+    box-shadow: none !important;
+
+    color: var(--text) !important;
+
+    font-family: 'Jost', sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 400 !important;
+    line-height: 1 !important;
+    letter-spacing: normal !important;
+    text-decoration: none !important;
+
+    transition:
+        background-color .2s ease,
+        color .2s ease,
+        border-color .2s ease;
+}
+
+.berita-pagination nav a:hover,
+.alumni-pagination nav a:hover,
+.kesiswaan-pagination nav a:hover {
+    background: var(--cream) !important;
+
+    border-color: var(--primary) !important;
+
+    color: var(--primary) !important;
+}
+
+/* Tombol disabled */
+.berita-pagination nav span[aria-disabled="true"],
+.alumni-pagination nav span[aria-disabled="true"],
+.kesiswaan-pagination nav span[aria-disabled="true"] {
+    background: #fbfbfc !important;
+
+    color: #cbd5e1 !important;
+
+    cursor: not-allowed;
+}
+
+/* Halaman aktif */
+.berita-pagination nav span[aria-current="page"],
+.alumni-pagination nav span[aria-current="page"],
+.kesiswaan-pagination nav span[aria-current="page"] {
+    background: var(--primary) !important;
+    border-color: var(--primary) !important;
+
+    color: #ffffff !important;
+
+    font-weight: 500 !important;
+}
+
+/* Tanda ... (elipsis) */
+.berita-pagination nav span[aria-disabled="true"]:not(:first-child),
+.alumni-pagination nav span[aria-disabled="true"]:not(:first-child),
+.kesiswaan-pagination nav span[aria-disabled="true"]:not(:first-child) {
+    background: transparent !important;
+    border-color: transparent !important;
+}
+
+/* Label jumlah hasil */
+.berita-pagination nav div[role="status"],
+.alumni-pagination nav div[role="status"],
+.kesiswaan-pagination nav div[role="status"] {
+    color: var(--muted) !important;
+
+    font-size: 14px !important;
+}
+
+.berita-pagination nav div[role="status"] span,
+.alumni-pagination nav div[role="status"] span,
+.kesiswaan-pagination nav div[role="status"] span {
+    background: transparent !important;
+
+    border: none !important;
+
+    color: var(--navy) !important;
+
+    font-weight: 500 !important;
+
+    min-width: auto;
+    height: auto;
+
+    padding: 0 2px !important;
+}
+
+/* Tombol panah disembunyikan */
+.berita-pagination nav > div:first-child,
+.alumni-pagination nav > div:first-child,
+.kesiswaan-pagination nav > div:first-child {
+    display: none !important;
+}
+
+@media (max-width: 575.98px) {
+
+    .berita-pagination,
+    .alumni-pagination,
+    .kesiswaan-pagination {
+        margin-top: 30px;
+    }
+
+    .berita-pagination nav a,
+    .berita-pagination nav span,
+    .alumni-pagination nav a,
+    .alumni-pagination nav span,
+    .kesiswaan-pagination nav a,
+    .kesiswaan-pagination nav span {
+        min-width: 36px;
+        height: 36px;
+
+        padding: 0 9px;
+
+        font-size: 13px !important;
+    }
+
+}
+
+/* =====================================================
+   24i. INTERAKSI BERITA
+   =====================================================
+   | Like, jumlah dibaca, dan komentar
+   | untuk halaman detail berita.
+   ===================================================== */
+
+.berita-dilihat {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.berita-interaksi {
+    max-width: 780px;
+
+    margin-top: 34px;
+
+    padding-top: 26px;
+
+    border-top: 1px solid var(--border);
+
+    text-align: center;
+}
+
+.btn-like {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 12px 28px;
+
+    border: 1px solid var(--border);
+
+    border-radius: 50px;
+
+    background: #ffffff;
+
+    color: var(--text);
+
+    font-family: 'Jost', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+
+    cursor: pointer;
+
+    transition:
+        transform .25s ease,
+        background-color .25s ease,
+        border-color .25s ease,
+        color .25s ease;
+}
+
+.btn-like i {
+    font-size: 17px;
+
+    color: var(--muted);
+
+    transition: color .25s ease;
+}
+
+.btn-like:hover {
+    transform: translateY(-2px);
+
+    border-color: #f9a8b4;
+
+    background: #fff1f3;
+
+    color: #be123c;
+}
+
+.btn-like.is-liked {
+    border-color: #fda4af;
+
+    background: #fff1f3;
+
+    color: #be123c;
+}
+
+.btn-like.is-liked i {
+    color: #e11d48;
+}
+
+.btn-like.is-busy {
+    opacity: .6;
+
+    pointer-events: none;
+}
+
+/* ---------- KOMENTAR ---------- */
+
+.berita-komentar {
+    max-width: 780px;
+
+    margin-top: 48px;
+
+    padding-top: 34px;
+
+    border-top: 1px solid var(--border);
+}
+
+.berita-komentar-judul {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    margin-bottom: 24px;
+
+    font-size: 24px;
+
+    font-weight: 600;
+
+    color: var(--navy, #0f172a);
+}
+
+.berita-komentar-form {
+    padding: 22px;
+
+    border: 1px solid var(--border);
+
+    border-radius: 16px;
+
+    background: #fafbfd;
+
+    margin-bottom: 34px;
+}
+
+.komentar-item {
+    display: flex;
+    gap: 14px;
+
+    padding: 20px 0;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.komentar-item:last-child {
+    border-bottom: 0;
+}
+
+.komentar-avatar {
+    width: 42px;
+    height: 42px;
+
+    min-width: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: var(--pl-gradient);
+
+    color: #ffffff;
+
+    font-weight: 700;
+    font-size: 15px;
+}
+
+.komentar-isi {
+    flex: 1;
+
+    min-width: 0;
+}
+
+.komentar-kepala {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    margin-bottom: 6px;
+}
+
+.komentar-kepala strong {
+    font-size: 15px;
+
+    color: var(--navy, #0f172a);
+}
+
+.komentar-kepala time {
+    color: var(--muted);
+
+    font-size: 12px;
+}
+
+.komentar-isi p {
+    margin: 0;
+
+    font-size: 15px;
+
+    line-height: 1.8;
+
+    color: #374151;
+
+    white-space: pre-line;
+}
+
+.komentar-kosong {
+    padding: 34px;
+
+    text-align: center;
+
+    border: 2px dashed var(--border);
+
+    border-radius: 16px;
+
+    color: var(--muted);
+}
+
+.komentar-kosong i {
+    display: block;
+
+    margin-bottom: 10px;
+
+    font-size: 30px;
+}
+
+@media (max-width: 767.98px) {
+
+    .berita-komentar-form {
+        padding: 16px;
+    }
+
+    .komentar-avatar {
+        width: 36px;
+        height: 36px;
+        min-width: 36px;
+    }
+}
+
+/* =====================================================
+   24h. SLIDER FOTO PROGRAM
+   =====================================================
+   | Ukuran dibuat sama persis dengan
+   | .major-image sebelumnya
+   | (tinggi 560px, radius 28px) supaya
+   | tampilan tidak berubah.
+   ===================================================== */
+
+.program-photo-slider {
+    position: relative;
+
+    overflow: hidden;
+
+    border-radius: 28px;
+
+    background: #eef1f6;
+}
+
+.program-photo-track {
+    display: flex;
+
+    height: 560px;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.program-photo-track::-webkit-scrollbar {
+    display: none;
+}
+
+.program-photo-item {
+    flex: 0 0 100%;
+
+    height: 100%;
+
+    scroll-snap-align: start;
+}
+
+.program-photo-item img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    display: block;
+}
+
+.program-photo-arrow {
+    position: absolute;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    width: 44px;
+    height: 44px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, .92);
+
+    color: var(--primary);
+
+    font-size: 17px;
+
+    z-index: 5;
+
+    cursor: pointer;
+
+    box-shadow: var(--pl-shadow);
+
+    transition:
+        background-color .25s ease,
+        opacity .25s ease;
+}
+
+.program-photo-arrow:hover {
+    background: var(--primary);
+
+    color: #ffffff;
+}
+
+.program-photo-prev {
+    left: 14px;
+}
+
+.program-photo-next {
+    right: 14px;
+}
+
+.program-photo-arrow.is-disabled {
+    opacity: 0;
+
+    visibility: hidden;
+
+    pointer-events: none;
+}
+
+.program-photo-counter {
+    position: absolute;
+
+    right: 16px;
+    bottom: 16px;
+
+    padding: 6px 13px;
+
+    border-radius: 50px;
+
+    background: rgba(0, 0, 0, .62);
+
+    color: #ffffff;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    letter-spacing: .06em;
+
+    z-index: 5;
+}
+
+@media (max-width: 767.98px) {
+
+    .program-photo-track {
+        height: 420px;
+    }
+
+    .program-photo-slider {
+        border-radius: 20px;
+    }
+
+    .program-photo-arrow {
+        width: 36px;
+        height: 36px;
+        font-size: 14px;
+    }
+
+    .program-photo-prev {
+        left: 8px;
+    }
+
+    .program-photo-next {
+        right: 8px;
+    }
+}
+
+/* =====================================================
+   24g. SLIDER GALERI
+   =====================================================
+   | Galeri memakai slider horizontal karena
+   | jumlah foto dari Dashboard Admin bisa
+   | sangat banyak. Grid akan membuat halaman
+   | terlalu panjang.
+   |
+   | Memakai scroll-snap native, jadi tidak
+   | menambah dependensi JavaScript.
+   ===================================================== */
+
+.gallery-slider {
+    position: relative;
+}
+
+.gallery-track {
+    display: flex;
+    gap: 18px;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+
+    padding: 4px 4px 20px;
+
+    /* Sembunyikan scrollbar tapi tetap bisa di-scroll */
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.gallery-track::-webkit-scrollbar {
+    display: none;
+}
+
+.gallery-slide {
+    position: relative;
+
+    flex: 0 0 auto;
+
+    width: calc((100% - 54px) / 4);
+
+    margin: 0;
+
+    scroll-snap-align: start;
+
+    overflow: hidden;
+
+    border-radius: 18px;
+
+    background: #e5e7eb;
+
+    box-shadow: var(--pl-shadow-sm);
+
+    transition:
+        transform .35s ease,
+        box-shadow .35s ease;
+}
+
+.gallery-slide:hover {
+    transform: translateY(-5px);
+
+    box-shadow: var(--pl-shadow);
+}
+
+.gallery-slide img {
+    width: 100%;
+
+    height: 250px;
+
+    object-fit: cover;
+
+    display: block;
+
+    transition: transform .5s ease;
+}
+
+.gallery-slide:hover img {
+    transform: scale(1.06);
+}
+
+/* Keterangan foto di atas gambar */
+.gallery-slide figcaption {
+    position: absolute;
+    inset: auto 0 0 0;
+
+    padding: 30px 16px 14px;
+
+    color: #ffffff;
+
+    background:
+        linear-gradient(
+            to top,
+            rgba(0, 0, 0, .82) 0%,
+            rgba(0, 0, 0, .45) 55%,
+            rgba(0, 0, 0, 0) 100%
+        );
+}
+
+.gallery-album {
+    display: block;
+
+    margin-bottom: 3px;
+
+    font-size: 10px;
+
+    font-weight: 500;
+
+    letter-spacing: .12em;
+
+    text-transform: uppercase;
+
+    opacity: .85;
+}
+
+.gallery-slide figcaption strong {
+    display: block;
+
+    font-size: 14px;
+
+    line-height: 1.35;
+}
+
+.gallery-slide figcaption small {
+    display: block;
+
+    margin-top: 3px;
+
+    font-size: 11px;
+
+    line-height: 1.4;
+
+    opacity: .8;
+}
+
+/* ---------- PANAH ---------- */
+
+.gallery-arrow {
+    position: absolute;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    width: 46px;
+    height: 46px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 50%;
+
+    background: #ffffff;
+
+    color: var(--primary);
+
+    font-size: 18px;
+
+    z-index: 5;
+
+    cursor: pointer;
+
+    box-shadow: var(--pl-shadow);
+
+    transition:
+        background-color .25s ease,
+        color .25s ease,
+        opacity .25s ease;
+}
+
+.gallery-prev {
+    left: -10px;
+}
+
+.gallery-next {
+    right: -10px;
+}
+
+.gallery-arrow:hover {
+    background: var(--primary);
+
+    color: #ffffff;
+}
+
+/* Sembunyikan panah saat sudah di
+   ujung, tidak ada foto berikutnya */
+.gallery-arrow.is-disabled {
+    opacity: 0;
+
+    visibility: hidden;
+
+    pointer-events: none;
+}
+
+/* ---------- TITIK INDIKATOR ---------- */
+
+.gallery-dots {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    gap: 7px;
+
+    margin-top: 6px;
+}
+
+.gallery-dots button {
+    width: 8px;
+    height: 8px;
+
+    padding: 0;
+
+    border: none;
+    border-radius: 50%;
+
+    background: #cbd5e1;
+
+    cursor: pointer;
+
+    transition:
+        background-color .25s ease,
+        width .25s ease;
+
+    position: relative;
+
+    /*
+     | Titik galeri tampil 8x8px, tapi area
+     | sentuhnya diperbesar jadi 24x24px
+     | memakai padding transparan +
+     | background-clip: content-box.
+     |
+     | Ini supaya titik kecilnya tetap bisa
+     | diklik dengan mudah (WCAG 2.2).
+     */
+    min-width: 24px;
+    min-height: 24px;
+
+    padding: 8px;
+
+    background-clip: content-box;}
+
+.gallery-dots button.is-active {
+    width: 22px;
+
+    border-radius: 5px;
+
+    background: var(--primary);
+}
+
+/* ---------- RESPONSIF ---------- */
+
+@media (max-width: 991.98px) {
+
+    .gallery-slide {
+        width: calc((100% - 36px) / 3);
+    }
+
+    .gallery-slide img {
+        height: 210px;
+    }
+
+    .gallery-arrow {
+        width: 40px;
+        height: 40px;
+        font-size: 15px;
+    }
+
+    .gallery-prev {
+        left: -4px;
+    }
+
+    .gallery-next {
+        right: -4px;
+    }
+}
+
+@media (max-width: 767.98px) {
+
+    .gallery-track {
+        gap: 12px;
+    }
+
+    .gallery-slide {
+        width: calc((100% - 12px) / 2);
+    }
+
+    .gallery-slide img {
+        height: 180px;
+    }
+
+    .gallery-arrow {
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .gallery-slide {
+        width: 100%;
+    }
+
+    .gallery-slide img {
+        height: 220px;
+    }
+}
+
+/* =====================================================
+   24f. MISI DAFTAR BERNOMOR
+   =====================================================
+   | Isi misi dari editor Quill dirender
+   | sebagai daftar bernomor agar mudah
+   | dibaca satu per satu.
+   ===================================================== */
+
+.misi-list {
+    counter-reset: misi;
+
+    max-width: 820px;
+
+    margin: 0 auto;
+
+    padding: 0;
+
+    list-style: none;
+}
+
+.misi-list li {
+    position: relative;
+
+    counter-increment: misi;
+
+    margin-bottom: 20px;
+
+    padding:
+        0 0 0 58px;
+
+    font-size: 16px;
+
+    line-height: 1.85;
+
+    color: var(--text);
+}
+
+.misi-list li:last-child {
+    margin-bottom: 0;
+}
+
+/*
+ | Angka dibuat sendiri memakai CSS counter
+ | supaya bisa diberi bulatan warna.
+*/
+.misi-list li::before {
+    content: counter(misi);
+
+    position: absolute;
+    left: 0;
+    top: 2px;
+
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: var(--primary);
+
+    color: #ffffff;
+
+    font-family: 'Plus Jakarta Sans', sans-serif;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    box-shadow:
+        0 6px 16px rgba(79, 70, 229, .28);
+}
+
+/* Teks tebal tetap bisa dipakai di dalam butir */
+.misi-list li strong {
+    color: var(--navy, #0f172a);
+}
+
+@media (max-width: 767.98px) {
+
+    .misi-list li {
+        padding-left: 48px;
+
+        font-size: 15px;
+
+        line-height: 1.75;
+    }
+
+    .misi-list li::before {
+        width: 32px;
+        height: 32px;
+
+        font-size: 13px;
+    }
+
+}
+
+/* =====================================================
+   24d. JARAK SLIDER -> SECTION SERAGAM
+   =====================================================
+   | Jarak putih antara banner slider dan
+   | section "Gaya seragam" terlalu jauh.
+   |
+   | Jarak itu seluruhnya berasal dari
+   | padding-top .uniform-section yang
+   | di style.css bernilai 110px.
+   |
+   | Padding bawah sengaja dibiarkan
+   | apa adanya supaya jarak menuju section
+   | berikutnya tetap seimbang.
+   ===================================================== */
+
+.uniform-section {
+    padding-top: 64px;
+}
+
+/* ---------- TABLET ---------- */
+
+@media (max-width: 991.98px) {
+
+    /*
+     | Jarak kosong antara slider dan section
+     | seragam terlalu jauh. Padding atas
+     | section seragam dikecilkan supaya
+     | konten dimulai lebih dekat dengan banner.
+     | Padding bawah tetap agar jarak ke
+     | section berikutnya tetap seimbang.
+    */
+    .uniform-section {
+        padding-top: 56px;
+    }
+
+    .hero-section + .uniform-section {
+        margin-top: 0;
+    }
+
+    /*
+     | Teks tetap di TENGAH secara vertikal,
+     | tetapi alignment teksnya tetap rata kiri.
+     | top 50% + translateY(-50%) dipakai
+     | supaya teks benar-benar di tengah
+     | walau tinggi teksnya berubah.
+    */
+
+    /*
+     | Tinggi foto dibatasi supaya banner tidak
+     | terlalu tinggi di tablet.
+     |
+     | object-fit tetap contain, jadi foto tidak
+     | pernah terpotong. Kalau max-height aktif,
+     | sisa ruang muncul sebagai bars hitam di
+     | sisi kiri/kanan, bukan foto yang kepotong.
+    */
+    /* Tombol panah slider DIMUNCULKAN */
+}
+
+/* ---------- MOBILE ---------- */
+
+@media (max-width: 767.98px) {
+
+    /*
+     | Parallax dimatikan di mobile.
+     | Foto sudah memakai min-height, jadi
+     | tidak butuh skala 1.08 lagi. Tanpa
+     | ini, teks ikut bergeser saat scroll
+     | karena berada di dalam carousel yang
+     | ikut bergerak.
+    */
+    /*
+     | Teks di TENGAH vertikal, rata kiri.
+     |
+     | Tinggi foto dibatasi supaya banner tidak
+     | terlalu tinggi: min-height cukup untuk
+     | menampung teks di tengah, max-height vh
+     | supaya tidak memakan layar berlebihan.
+     |
+     | Foto tetap utuh karena object-fit
+     | tetap contain.
+    */
+    /* Jarak ke section seragam makin rapat */
+    .uniform-section {
+        padding-top: 44px;
+    }
+}
+
+/* ---------- MOBILE KECIL ---------- */
+
+@media (max-width: 400px) {
+
+    /* Jarak ke section seragam makin rapat */
+    .uniform-section {
+        padding-top: 34px;
+    }
+
+}
+
+/* =====================================================
+   25. HORMATI REDUCED MOTION
+   ===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .reveal,
+    .reveal.is-up,
+    .reveal.from-left,
+    .reveal.from-right {
+        opacity: 1;
+
+        transform: none;
+
+        transition: none;
+    }
+
+    .reveal-child {
+        opacity: 1;
+
+        transform: none;
+
+        transition: none;
+    }
+
+    .scroll-progress {
+        display: none;
+    }
+
+
+}
+
+/* =====================================================
+   24q-2. SWITCHER KATEGORI KESISWAAN
+   =====================================================
+   | Memindah user antar kategori
+   | (ekstrakurikuler, tata tertib, OSIS)
+   | tanpa harus kembali ke menu.
+   ===================================================== */
+
+.kesiswaan-switcher-wrap {
+    position: relative;
+
+    z-index: 3;
+
+    margin-top: -34px;
+}
+
+.kesiswaan-switcher {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+
+    gap: 10px;
+
+    padding: 12px;
+
+    border: 1px solid var(--border);
+
+    border-radius: 50px;
+
+    background: #ffffff;
+
+    box-shadow: var(--pl-shadow);
+}
+
+.kesiswaan-switcher-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+
+    padding: 11px 22px;
+
+    border-radius: 50px;
+
+    color: var(--muted);
+
+    font-family: 'Jost', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+
+    text-decoration: none;
+
+    transition:
+        background-color .25s ease,
+        color .25s ease,
+        transform .25s ease;
+}
+
+.kesiswaan-switcher-btn i {
+    font-size: 16px;
+}
+
+.kesiswaan-switcher-btn:hover {
+    background: #f4f4f7;
+
+    color: var(--primary);
+
+    transform: translateY(-2px);
+}
+
+.kesiswaan-switcher-btn.active {
+    background: var(--primary);
+
+    color: #ffffff;
+
+    box-shadow: 0 8px 20px rgba(79, 70, 229, .28);
+}
+
+.kesiswaan-switcher-btn.active i {
+    color: var(--color-accent, #f1f300);
+}
+
+/* ---------- WARNA TAG KATEGORI ---------- */
+
+.kesiswaan-kategori-tag.kategori-ekstrakurikuler {
+    background: #fef3c7;
+
+    color: #92400e;
+}
+
+.kesiswaan-kategori-tag.kategori-tataterib_siswa {
+    background: #dbeafe;
+
+    color: #1e40af;
+}
+
+.kesiswaan-kategori-tag.kategori-osis {
+    background: #ede9fe;
+
+    color: #5b21b6;
+}
+
+@media (max-width: 575.98px) {
+
+    .kesiswaan-switcher-wrap {
+        margin-top: -24px;
+    }
+
+    .kesiswaan-switcher {
+        border-radius: 24px;
+
+        padding: 8px;
+    }
+
+    .kesiswaan-switcher-btn {
+        flex: 1 1 auto;
+
+        justify-content: center;
+
+        padding: 10px 12px;
+
+        font-size: 13px;
+    }
+}
+
+/* ---------- PLACEHOLDER GAMBAR KOSONG ---------- */
+
+.kesiswaan-foto-kosong {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 100%;
+
+    font-size: 38px;
+
+    color: #cbd5e1;
+
+    background:
+        linear-gradient(
+            135deg,
+            #eef2f7,
+            #e2e8f0
+        );
+}
+
+/* =====================================================
+   24q-3. STRUKTUR ORGANISASI OSIS
+   =====================================================
+   | OSIS ditampilkan sebagai struktur
+   | organisasi, bukan daftar kegiatan.
+   | Setiap level dipisah dengan garis
+   | penghubung supaya hierarki jelas.
+   ===================================================== */
+
+.osis-section-desc {
+    max-width: 640px;
+
+    margin: 14px auto 0;
+
+    font-size: 15px;
+
+    line-height: 1.8;
+
+    color: var(--muted);
+}
+
+.osis-struktur {
+    position: relative;
+}
+
+.osis-tingkat {
+    position: relative;
+
+    padding-bottom: 56px;
+}
+
+.osis-tingkat:last-child {
+    padding-bottom: 0;
+}
+
+/* Garis penghubung antar level */
+.osis-tingkat + .osis-tingkat::before {
+    content: "";
+
+    position: absolute;
+    left: 50%;
+    top: -56px;
+
+    width: 2px;
+    height: 56px;
+
+    background:
+        linear-gradient(
+            to bottom,
+            #d8dbee,
+            #e2e8f0
+        );
+}
+
+.osis-tingkat-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    margin-bottom: 28px;
+}
+
+.osis-tingkat-no {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+
+    border-radius: 14px;
+
+    background: var(--pl-gradient);
+
+    color: #ffffff;
+
+    font-family: 'Plus Jakarta Sans', sans-serif;
+
+    font-size: 15px;
+    font-weight: 800;
+
+    box-shadow:
+        0 8px 20px rgba(79, 70, 229, .26);
+}
+
+.osis-tingkat-judul {
+    margin: 0;
+
+    font-size: 21px;
+    font-weight: 700;
+
+    color: #0f172a;
+
+    white-space: nowrap;
+}
+
+.osis-tingkat-garis {
+    flex: 1 1 auto;
+
+    height: 1px;
+
+    background: var(--border);
+}
+
+.osis-tingkat-jumlah {
+    padding: 5px 12px;
+
+    border-radius: 50px;
+
+    background: #eef2f7;
+
+    color: var(--muted);
+
+    font-size: 12px;
+    font-weight: 600;
+
+    white-space: nowrap;
+}
+
+/* ---------- KARTU ANGGOTA ---------- */
+
+.osis-kartu {
+    height: 100%;
+
+    overflow: hidden;
+
+    background: #ffffff;
+
+    border: 1px solid var(--border);
+
+    border-radius: 18px;
+
+    box-shadow: var(--pl-shadow-sm);
+
+    transition:
+        transform .4s cubic-bezier(.2,.8,.2,1),
+        box-shadow .4s ease;
+}
+
+.osis-kartu:hover {
+    transform: translateY(-6px);
+
+    box-shadow: var(--pl-shadow-lg);
+}
+
+.osis-kartu-foto {
+    position: relative;
+
+    overflow: hidden;
+
+    aspect-ratio: 4 / 3;
+
+    background: #eef1f6;
+}
+
+.osis-kartu-foto img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    display: block;
+
+    transition: transform .6s ease;
+}
+
+.osis-kartu:hover .osis-kartu-foto img {
+    transform: scale(1.06);
+}
+
+.osis-kartu-level {
+    position: absolute;
+    left: 12px;
+    top: 12px;
+
+    padding: 5px 11px;
+
+    border-radius: 50px;
+
+    background: rgba(255, 255, 255, .92);
+
+    backdrop-filter: blur(6px);
+
+    color: var(--primary);
+
+    font-size: 11px;
+    font-weight: 700;
+
+    box-shadow:
+        0 4px 14px rgba(15, 23, 42, .16);
+}
+
+.osis-kartu-isi {
+    padding: 20px;
+
+    text-align: center;
+}
+
+.osis-kartu-jabatan {
+    display: inline-block;
+
+    margin-bottom: 8px;
+
+    padding: 4px 12px;
+
+    border-radius: 50px;
+
+    background: #eef0f8;
+
+    color: #2b3190;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: .04em;
+
+    text-transform: uppercase;
+}
+
+.osis-kartu-isi h4 {
+    margin: 0 0 6px;
+
+    font-size: 17px;
+    font-weight: 700;
+
+    color: #0f172a;
+}
+
+.osis-kartu-isi p {
+    margin: 0;
+
+    font-size: 13px;
+
+    line-height: 1.7;
+
+    color: var(--muted);
+}
+
+@media (max-width: 767.98px) {
+
+    .osis-tingkat {
+        padding-bottom: 40px;
+    }
+
+    .osis-tingkat + .osis-tingkat::before {
+        top: -40px;
+
+        height: 40px;
+    }
+
+    .osis-tingkat-head {
+        flex-wrap: wrap;
+    }
+
+    .osis-tingkat-garis {
+        display: none;
+    }
+}

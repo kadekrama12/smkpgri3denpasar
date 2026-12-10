@@ -1,0 +1,612 @@
+/* =====================================================
+   SISTEM SPASI TERPUSAT (SPACING SYSTEM)
+   =====================================================
+   | File ini adalah SATU-SATUNYA sumber angka
+   | spasi untuk seluruh halaman depan.
+   |
+   | Semua nilai margin/padding section,
+   | container, dan jarak antar elemen
+   | diambil dari CSS variable di bawah.
+   |
+   | Dimuat paling akhir supaya menang atas
+   | aturan spasi lama di style.css,
+   | polish.css, hero.css, overflow-fix.css,
+   | dan uniform-fix.css.
+   |
+   | CARA PAKAI:
+   |   .container        -> padding-inline otomatis
+   |   section           -> padding-block otomatis
+   |   .section-title    -> margin bawah seragam
+   |   .section-description
+   |   .section-label
+   |   kartu / grid      -> gap seragam
+   |====================================================*/
+
+/*
+ | Token desain (warna, tipografi, spasi,
+ | bentuk) semuanya berada di:
+ |
+ |   public/css/design-system.css
+ |
+ | File ini hanya mengatur PENEMPATAN:
+ | container, section, grid, dan anti overflow.
+ */
+
+
+/* =====================================================
+   1. RESET GLOBAL
+   ===================================================== */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    /* Smooth scroll tidak menggeser layout. */
+    scroll-behavior: smooth;
+
+    /* Cegah lompatan scroll saat pindah
+       anchor. */
+    scroll-padding-top: calc(var(--nav-h) + 16px);
+}
+
+html,
+body {
+    width: 100%;
+    max-width: 100%;
+
+    margin: 0;
+    padding: 0;
+
+    overflow-x: hidden;
+
+    /* Fallback untuk browser lama. */
+    overflow-x: clip;
+}
+
+@supports not (overflow-x: clip) {
+
+    html,
+    body {
+        overflow-x: hidden;
+    }
+}
+
+body {
+    /*
+     | Teks panjang (URL, nomor HP, dll)
+     | tidak boleh membuat halaman bisa
+     | digeser ke samping.
+     */
+    overflow-wrap: break-word;
+}
+
+img,
+video,
+canvas,
+svg,
+iframe,
+embed,
+object,
+table {
+    max-width: 100%;
+}
+
+img,
+video {
+    height: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+/* =====================================================
+   2. CONTAINER GLOBAL
+   =====================================================
+   | Semua halaman memakai .container dari
+   | Bootstrap, jadi cukup dinormalisasi
+   | di sini.
+   |====================================================*/
+
+.container,
+.container-fluid {
+    width: 100%;
+
+    max-width: var(--container-max);
+
+    margin-right: auto;
+    margin-left: auto;
+
+    /* Padding kiri-kanan seragam di semua
+       ukuran layar. */
+    padding-right: var(--space-gutter);
+    padding-left: var(--space-gutter);
+}
+
+/*
+ | Container di dalam navbar ikut batas
+ | konten yang sama supaya logo sejajar
+ | dengan isi halaman.
+ */
+.navbar .container,
+.navbar .container-fluid {
+    max-width: var(--container-max);
+}
+
+/*
+ | Section seragam punya container sendiri
+ | supaya lebarnya sama dengan halaman
+ | lain.
+ */
+.uniform-section > .container {
+    max-width: var(--container-max);
+}
+
+/*
+ | Gutter kolom.
+ |
+ | PENTING: Bootstrap memakai margin negatif
+ | pada .row + padding pada setiap kolom.
+ | Model itu WAJIB dipakai untuk kolom
+ | berlebar persen (col-lg-4, col-lg-5),
+ | karena memakai gap akan membuat
+ | 3 x 33.33% + 2 x gap melebihi 100%
+ | sehingga kolom ketiga TURUN ke baris
+ | berikutnya.
+ |
+ | Supaya tidak ada overflow horizontal,
+ | padding .container (--space-gutter)
+ | harus >= setengah gutter terbesar (24px).
+ | Nilai --space-gutter di design-system.css
+ | sudah disesuaikan menjadi minimal
+ | 24px untuk itu.
+ */
+.row {
+    --bs-gutter-x: 1.5rem;
+
+    margin-right: calc(-.5 * var(--bs-gutter-x));
+    margin-left: calc(-.5 * var(--bs-gutter-x));
+}
+
+.row > * {
+    padding-right: calc(var(--bs-gutter-x) * .5);
+    padding-left: calc(var(--bs-gutter-x) * .5);
+}
+
+.row.g-0 {
+    --bs-gutter-x: 0;
+}
+
+.row.g-2 {
+    --bs-gutter-x: .5rem;
+}
+
+.row.g-3 {
+    --bs-gutter-x: 1rem;
+}
+
+.row.g-4 {
+    --bs-gutter-x: 1.5rem;
+}
+
+.row.g-5 {
+    --bs-gutter-x: 3rem;
+}
+
+/*
+ | Grid CSS asli (bukan Bootstrap row)
+ | boleh memakai gap karena kolomnya
+ | dihitung oleh grid, bukan persen.
+ */
+.gallery-grid {
+    gap: var(--space-block);
+}
+
+/* =====================================================
+   3. SECTION GLOBAL
+   =====================================================
+   | Padding atas-bawah seragam untuk
+   | semua section di semua halaman.
+   |====================================================*/
+
+section,
+.hero-section,
+.uniform-section,
+
+.statistics-section,
+.about-section,
+.about-page,
+.program-section,
+.advantages-section,
+.news-section,
+.gallery-section,
+.industry-partnership,
+.cta-section,
+.footer,
+.kesiswaan-section,
+.kesiswaan-hero,
+.about-page-hero,
+.major-about,
+.competency-section,
+.facility-section,
+.career-section,
+.culinary-advantage,
+.alumni-intro,
+.alumni-section,
+.alumni-cta,
+.history-section,
+.vision-section,
+.mission-section,
+.school-identity,
+.fasilitas-section,
+.berita-detail-header,
+.berita-detail-body {
+    padding-top: var(--space-section);
+    padding-bottom: var(--space-section);
+}
+
+/*
+ | Section yang punya hero/banner sendiri
+ | (full width) tidak boleh tambah padding
+ | atas-bawah karena akan membuat banner
+ | terlihat ada ruang kosong.
+ */
+.hero-section,
+.kesiswaan-hero,
+.about-page-hero,
+.alumni-hero,
+.major-hero,
+.culinary-navbar {
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+/*
+ | RUANG UNTUK NAVBAR FIXED
+ | =====================================================
+ | Hero halaman statis (bukan banner carousel) tetap
+ | butuh ruang di atas supaya judul dan label
+ | section TIDAK tertutup navbar.
+ |
+ | Tanpa aturan ini, isi hero naik ke bawah
+ | navbar dan label section (mis. "KURIKULUM")
+ | jadi tidak terlihat.
+ |
+ | Nilai --nav-h diukur JavaScript (nav-offset.js)
+ | supaya ikut tinggi navbar yang sebenarnya.
+ |====================================================*/
+.about-page-hero,
+.kesiswaan-hero {
+    padding-top:
+        calc(var(--nav-h, 82px) + 20px);
+}
+
+/*
+ | Beberapa section memakai class Bootstrap
+ | "py-5" (About Section di beranda, About Page
+ | di halaman Tentang/Profil).
+ | Samakan supaya ikut var(--space-section).
+ */
+section.about-page.py-5,
+section.about-section.py-5 {
+    padding-top: var(--space-section) !important;
+    padding-bottom: var(--space-section) !important;
+}
+
+/* =====================================================
+   4. JARAK ANTAR JUDUL / DESKRIPSI / KONTEN
+   =====================================================
+   | Semua halaman pakai jarak yang sama.
+   |====================================================*/
+
+.section-label {
+    margin-bottom: calc(var(--space-block) * 0.45);
+}
+
+.section-title {
+    margin-bottom: calc(var(--space-block) * 0.6);
+}
+
+.section-description {
+    margin-bottom: var(--space-block);
+}
+
+/* Varian heading yang tidak pakai
+   .section-title */
+.section-heading,
+.page-title,
+.hero-heading {
+    margin-bottom: calc(var(--space-block) * 0.6);
+}
+
+/* =====================================================
+   5. NAVBAR
+   =====================================================
+   | Tinggi dan padding konsisten.
+   | Konten pertama diberi offset supaya
+   | tidak tertutup navbar fixed.
+   |====================================================*/
+
+.navbar {
+    min-height: 82px;
+
+    padding-top: 8px;
+    padding-bottom: 8px;
+}
+
+/* Navbar mobile (hamburger) */
+@media (max-width: 1199.98px) {
+
+    .navbar {
+        min-height: 76px;
+
+        padding-top: 10px;
+        padding-bottom: 10px;
+    }
+}
+
+.navbar-brand {
+    max-width: 70%;
+}
+
+.navbar-toggler {
+    flex-shrink: 0;
+
+    /* Area sentuh minimal 44px. */
+    min-width: var(--tap-min);
+    min-height: var(--tap-min);
+
+    padding: 10px;
+}
+
+.navbar-collapse {
+    max-width: 100%;
+}
+
+/*
+ | Konten setelah navbar (fixed) diberi
+ | ruang atas. Offset ini berlaku untuk
+ | SEMUA halaman, jadi tidak ada yang
+ | tertutup navbar.
+ |
+ | Kelas .needs-nav-offset dipasang oleh
+ | nav-offset.js HANYA kalau navbar-nya
+ | benar-benar position:fixed. Kalau
+ | navbar relative (halaman alumni),
+ | section pertama sudah aman karena
+ | navbar ada di flow dokumen.
+ */
+body > section.needs-nav-offset {
+    margin-top: var(--nav-h);
+}
+
+/* =====================================================
+   6. FOOTER
+   ===================================================== */
+
+.footer {
+    padding-top: var(--space-section);
+    padding-bottom: var(--space-block);
+}
+
+.footer .container {
+    position: relative;
+}
+
+/* =====================================================
+   7. GRID KARTU
+   =====================================================
+   | Jarak antar kartu pada CSS Grid asli
+   | memakai gap seragam.
+   |
+   | CATATAN: .alumni-grid adalah Bootstrap
+   | .row, bukan CSS Grid. Baris Bootstrap
+   | memakai margin negatif + padding kolom
+   | (lihat bagian .row di atas) karena
+   | kolomnya berlebar persen. Kalau diberi
+   | gap, 3 x 33.33% + 2 x gap melebihi 100%
+   | sehingga kolom ketiga turun ke baris
+   | berikutnya. Jadi .row TIDAK diberi gap.
+   |====================================================*/
+
+.gallery-grid {
+    gap: var(--space-block);
+}
+
+/* =====================================================
+   8. HALAMAN DETAIL
+   =====================================================
+   | Teks panjang dibatasi max-width
+   | supaya nyaman dibaca, tetap di tengah.
+   |====================================================*/
+
+.berita-detail-body,
+.berita-content,
+.article-content,
+.detail-content {
+    max-width: var(--measure-max);
+
+    margin-right: auto;
+    margin-left: auto;
+}
+
+/*
+ | Wadah isi artikel: pakai spasi section
+ | yang sama supaya konsisten.
+ */
+.container.py-5 {
+    padding-top: var(--space-section) !important;
+    padding-bottom: var(--space-section) !important;
+}
+
+/* Area interaksi (like & komentar) */
+.berita-interaksi {
+    max-width: var(--measure-max);
+
+    margin-right: auto;
+    margin-left: auto;
+}
+
+.berita-detail-body img,
+.berita-content img,
+.article-content img,
+.detail-content img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Paragraf artikel: jarak antar paragraf seragam. */
+.berita-detail-body p,
+.berita-content p,
+.article-content p,
+.detail-content p {
+    margin-bottom: var(--space-block);
+}
+
+.berita-detail-body h2,
+.berita-detail-body h3,
+.berita-content h2,
+.berita-content h3,
+.article-content h2,
+.article-content h3 {
+    margin-top: var(--space-block);
+
+    margin-bottom: calc(var(--space-block) * 0.6);
+}
+
+/* =====================================================
+   9. TOMBOL & KARTU
+   =====================================================
+   | Padding internal proporsional di
+   | mobile, area sentuh minimal 44px.
+   |====================================================*/
+
+.btn {
+    min-height: var(--tap-min);
+
+    padding-right: 1.1rem;
+    padding-left: 1.1rem;
+}
+
+@media (max-width: 575.98px) {
+
+    .btn {
+        padding-right: 0.9rem;
+        padding-left: 0.9rem;
+
+        font-size: 0.9rem;
+    }
+}
+
+/* =====================================================
+   10. HERO / BANNER
+   =====================================================
+   | Teks di dalam hero memakai gutter yang
+   | sama dengan container.
+   |
+   | CATATAN: .hero-caption TIDAK lagi
+   | diberi padding-inline di sini.
+   |
+   | Alasannya: hero memakai .hero-container
+   | yang sama persis dengan .container
+   | navbar (max-width 1280px, margin auto,
+   | padding-inline clamp(1rem,4vw,2rem)).
+   |
+   | Kalau .hero-caption ikut diberi
+   | padding, container di dalamnya bergeser
+   | dan teks + indikator + logo navbar
+   | tidak lagi berada di garis tepi kiri
+   | yang sama.
+   |====================================================*/
+
+.about-page-hero-content,
+.kesiswaan-hero-content {
+    padding-right: var(--space-gutter);
+    padding-left: var(--space-gutter);
+}
+
+/* =====================================================
+   11. LARGE SCREEN / SMART TV
+   =====================================================
+   | Konten tetap dibatasi supaya tidak
+   | melebar berlebihan di layar 4K.
+   |====================================================*/
+
+@media (min-width: 1920px) {
+
+    :root {
+        /* Naikkan sedikit batas konten
+           supaya layar 4K tidak terasa
+           kosong, tapi tetap proporsional. */
+        --container-max: 1440px;
+
+        --space-section: clamp(3.5rem, 4.5vw, 6rem);
+    }
+}
+
+/*
+ | Copy paper ke hero & section yang punya
+ | padding sendiri di style.css.
+ */
+@media (min-width: 1920px) {
+
+    .about-section,
+    .program-section,
+    .advantages-section,
+    .news-section,
+    .gallery-section,
+    .uniform-section,
+    .industry-partnership,
+    .alumni-intro,
+    .alumni-section,
+    .alumni-cta,
+    .history-section,
+    .vision-section,
+    .mission-section,
+    .major-about,
+    .competency-section,
+    .facility-section,
+    .career-section,
+    .culinary-advantage,
+    .school-identity,
+    .kesiswaan-section,
+    .fasilitas-section {
+        padding-top: var(--space-section);
+        padding-bottom: var(--space-section);
+    }
+}
+
+/* =====================================================
+   12. SCROLL MARGIN
+   =====================================================
+   | Untuk anchor, jaraknya tidak boleh
+   | tertutup navbar.
+   |====================================================*/
+
+[id] {
+    scroll-margin-top: calc(var(--nav-h) + 16px);
+}
+
+/* =====================================================
+   13. ANTI OVERFLOW TEKS PANJANG
+   ===================================================== */
+
+a,
+p,
+span,
+li,
+td,
+th,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+small {
+    overflow-wrap: break-word;
+}

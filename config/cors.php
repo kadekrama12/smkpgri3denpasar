@@ -19,7 +19,20 @@ return [
 
     'allowed_methods' => ['*'],
 
-    'allowed_origins' => ['*'],
+    /*
+    | CORS DIBATAS ke domain sekolah.
+    |
+    | Nilai diambil dari environment variable
+    | CORS_ALLOWED_ORIGINS (dipisah koma).
+    | Default: APP_URL.
+    */
+    'allowed_origins' => array_values(array_filter(array_map(
+        'trim',
+        explode(',', (string) env(
+            'CORS_ALLOWED_ORIGINS',
+            env('APP_URL', 'http://localhost')
+        ))
+    ))),
 
     'allowed_origins_patterns' => [],
 
